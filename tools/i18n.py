@@ -84,21 +84,11 @@ PAGE = [
  ('>Copy email<', '>Kopieer e-mailadres<', '>复制邮箱<'),
 
  # sub heroes
- ('data-decipher>Bio</h1><p>Who I am, where I trained, and how I serve the field.</p>',
-  'data-decipher>Bio</h1><p>Wie ik ben, waar ik ben opgeleid en wat ik voor het vakgebied doe.</p>',
-  'data-decipher>简介</h1><p>我是谁，在哪里求学，以及我如何服务学术界。</p>'),
- ('data-decipher>Research</h1><p>Team creativity, social networks, team information processing, star performers and idea selection. My name is in bold.</p>',
-  'data-decipher>Onderzoek</h1><p>Teamcreativiteit, sociale netwerken, informatieverwerking in teams, sterspelers en ideeselectie. Mijn naam staat vetgedrukt.</p>',
-  'data-decipher>研究</h1><p>团队创造力、社会网络、团队信息加工、明星员工与创意筛选。我的名字以粗体显示。</p>'),
- ('data-decipher>Practice</h1><p>What the research means at work: short videos for practitioners in different fields, and pieces written for the HRM &amp; OB blog of the University of Groningen.</p>',
-  "data-decipher>Praktijk</h1><p>Wat het onderzoek betekent voor het werk: korte video's voor professionals in verschillende sectoren, en stukken voor de HRM &amp; OB-blog van de Rijksuniversiteit Groningen.</p>",
-  'data-decipher>实践</h1><p>研究对工作意味着什么：为不同领域从业者制作的短视频，以及为格罗宁根大学人力资源管理与组织行为学博客撰写的文章。</p>'),
- ('data-decipher>Education</h1><p>Teaching by level: what each level is about, then the courses and their codes.</p>',
-  'data-decipher>Onderwijs</h1><p>Onderwijs per niveau: waar elk niveau over gaat, en daarna de vakken met hun codes.</p>',
-  'data-decipher>教学</h1><p>按层次介绍教学：先说明每个层次的重点，再列出课程名称和代码。</p>'),
- ('data-decipher>Personal</h1><p>Places, light and a few things seen along the way. Click a photo to enlarge it.</p>',
-  "data-decipher>Persoonlijk</h1><p>Plekken, licht en een paar dingen die ik onderweg zag. Klik op een foto om hem te vergroten.</p>",
-  'data-decipher>个人</h1><p>一些地方、光影，以及路上看到的风景。点击照片可以放大。</p>'),
+ ('data-decipher>Bio</h1>', 'data-decipher>Bio</h1>', 'data-decipher>简介</h1>'),
+ ('data-decipher>Research</h1>', 'data-decipher>Onderzoek</h1>', 'data-decipher>研究</h1>'),
+ ('data-decipher>Practice</h1>', 'data-decipher>Praktijk</h1>', 'data-decipher>实践</h1>'),
+ ('data-decipher>Education</h1>', 'data-decipher>Onderwijs</h1>', 'data-decipher>教学</h1>'),
+ ('data-decipher>Personal</h1>', 'data-decipher>Persoonlijk</h1>', 'data-decipher>个人</h1>'),
  ('<p class="credit">Photo: Yingjie Yuan</p>', '<p class="credit">Foto: Yingjie Yuan</p>', '<p class="credit">照片：Yingjie Yuan</p>'),
 
  # bio

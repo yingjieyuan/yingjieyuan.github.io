@@ -83,3 +83,6 @@ nav.top .lang a[aria-current]{background:#000;color:#fff}
 /* Chinese pages: CJK fallback for text and titles */
 :root:lang(zh-CN){--fh:Geist,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--fb:Geist,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--ft:Doto,"Noto Sans SC","PingFang SC",sans-serif}
 :root:lang(zh-CN) .hero.sub h1{font-weight:700;letter-spacing:.08em}
+.hero.sub>.wrap:last-child{display:none}
+.hero.sub .wrap{padding-top:36px;padding-bottom:30px}
+.hero.sub h1{margin:0}

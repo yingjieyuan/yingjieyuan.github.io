@@ -58,7 +58,7 @@ Photos: Yingjie Yuan. Painting on the Personal page: Alida Pott (De Ploeg), <i>B
 
 def subhero(h1, intro):
     return f'''<header class="hero sub"><img class="bg" src="img/personal/p2.jpg" alt="">
-<div class="wrap"><h1 class="dot" data-decipher>{h1}</h1><p>{intro}</p></div>
+<div class="wrap"><h1 class="dot" data-decipher>{h1}</h1></div>
 <div class="wrap"><p class="credit">{CREDIT}</p></div></header>'''
 
 ARROW = '<span aria-hidden="true">→</span>'
