@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Yingjie Yuan</title>
+<meta name="claude:search" content="A personal academic homepage for an organizational behaviour researcher in a slim dark cyberpunk style, with an black-and-white photograph of hillside steps behind faint scanlines. Visitors move between bio, research, practice, education and personal pages, filter publications, explore a co-author network and open a photo lightbox. It resembles a sci-fi HUD crossed with a faculty profile.">
+<meta name="description" content="Yingjie Yuan, Assistant Professor of HRM & Organizational Behaviour at the University of Groningen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/hud.css">
+
+
+</head>
+<body data-page="research">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="me" href="index.html">Yingjie Yuan</a>
+  <ul><li><a data-p="bio" href="bio.html">Bio</a></li><li><a data-p="research" href="research.html">Research</a></li><li><a data-p="practice" href="practice.html">Practice</a></li><li><a data-p="education" href="education.html">Education</a></li><li><a data-p="personal" href="personal.html">Personal</a></li></ul>
+  <span class="clock" id="clock" aria-hidden="true"></span>
+</div></nav>
+<header class="hero sub"><img class="bg" src="img/personal/p2.jpg" alt="">
+<div class="wrap"><h1 class="dot" data-decipher>Research</h1><p>Team creativity, social networks, team information processing, star performers and idea selection. My name is in bold.</p></div>
+<div class="wrap"><p class="credit">Photo: Yingjie Yuan</p></div></header>
+<main id="main">
+<section class="band"><div class="wrap">
+  <div class="two">
+    <div class="rv">
+      <h2>Co-author network</h2>
+      <p class="mute" style="margin:6px 0 0;font-size:14.5px">Each dot is a co-author; size shows shared papers. Inner ring: repeat co-authors. Hover a dot, or click it to show only the papers you wrote together.</p>
+      <div class="net hud" id="net"><canvas id="cv" aria-hidden="true"></canvas><span class="lbl" id="nl">Showing all co-authors</span></div>
+    </div>
+    <div class="rv">
+      <h2>Output by year</h2>
+      <p class="mute" style="margin:6px 0 0;font-size:14.5px">Click a bar to show that year.</p>
+      <div class="hist" id="hist" role="group" aria-label="Filter by year"></div><div class="hlab" id="hlab"></div>
+      <h3>Interests</h3>
+      <ul class="chips"><li class="chip">Team creativity</li><li class="chip">Social networks</li><li class="chip">Team information processing</li><li class="chip">Star performers</li><li class="chip">Idea selection</li><li class="chip">Knowledge transfer</li></ul>
+      <p class="mute" style="font-size:14px;margin-top:16px"><a href="https://scholar.google.com/citations?user=kdv9SDcAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://research.rug.nl/en/persons/yingjie-yuan/">Research portal</a> · <a href="https://orcid.org/0000-0002-9438-2526">ORCID</a></p>
+    </div>
+  </div>
+  <div class="sh" style="margin-top:44px"><h2>Publications</h2><span class="meta">2009 – Today</span></div>
+  <div class="tools">
+    <div role="group" aria-label="Filter by type" style="display:flex;flex-wrap:wrap;gap:6px" id="types"></div>
+    <label style="flex:1 1 220px;display:flex"><span class="skip">Search publications</span><input id="q" type="search" placeholder="Search title, co-author or journal" aria-label="Search publications"></label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="pubs" id="pubs"></ul>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="yr">2026</span> Yingjie Yuan · University of Groningen · <a href="mailto:yingjie.yuan@rug.nl">yingjie.yuan@rug.nl</a><br>
+Photos: Yingjie Yuan. Painting on the Personal page: Alida Pott (De Ploeg), <i>Boomgaard Blauwborgje</i> (1920), Groninger Museum, public domain via <a href="https://commons.wikimedia.org/wiki/File:Boomgaard_Blauwborgje.jpg">Wikimedia Commons</a>.</div></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<a class="fab" href="mailto:yingjie.yuan@rug.nl"><img src="img/profile.jpg" alt=""><span>Email me</span></a>
+<script>{const ck=document.getElementById("clock");const tick=()=>{try{ck.textContent="GRN[NL] "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Europe/Amsterdam"})}catch(e){}};tick();setInterval(tick,20000)}</script>
+<script>
+{
+const TY={arts:'Journal article',chaps:'Book chapter',confs:'Conference',early:'Earlier work'};
+const all=[];for(const k of Object.keys(TY))for(const p of window[k])all.push({k,y:p[0],a:p[1],t:p[2],v:p[3],x:p[4],d:p[5]});
+const st={k:'all',y:null,q:'',who:null};
+const typesEl=document.getElementById('types');
+typesEl.innerHTML=[['all','All'],...Object.entries(TY)].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+typesEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.k=b.dataset.k;typesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.toLowerCase();render()});
+const apa=p=>`${p.a?p.a+' ':''}(${p.y}). ${p.t} ${p.v}${p.x?', '+p.x:'.'}${p.d?' https://doi.org/'+p.d:''}`;
+const fmtA=a=>esc(a).replace(/Yuan, Y\./g,'<b>Yuan, Y.</b>');
+function render(){
+  const L=all.filter(p=>(st.k==='all'||p.k===st.k)&&(st.y===null||p.y===st.y)&&(!st.who||p.a.includes(st.who))&&(!st.q||(p.a+p.t+p.v).toLowerCase().includes(st.q)));
+  document.getElementById('pubs').innerHTML=L.map((p,i)=>`<li><span class="yr">${p.y}</span><span>${p.a?fmtA(p.a)+' ':''}<span class="t">${esc(p.t)}</span> <span class="v">${esc(p.v)}</span>${p.x?', '+esc(p.x):'.'} ${p.d?`<a class="doi" href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}<button class="cite" data-i="${all.indexOf(p)}">Copy citation</button></span><span class="tag">${TY[p.k]}</span></li>`).join('')||'<li><span></span><span class="mute">No publications match. Clear the search or filters.</span></li>';
+  const parts=[st.k!=='all'?TY[st.k]:'',st.y?String(st.y):'',st.who?'with '+st.who:'',st.q?'“'+st.q+'”':''].filter(Boolean);
+  document.getElementById('count').innerHTML=`${L.length} of ${all.length} items${parts.length?' · '+esc(parts.join(' · '))+' · <a href="#" id="clr">clear filters</a>':''}`;
+  const c=document.getElementById('clr');if(c)c.onclick=e=>{e.preventDefault();st.k='all';st.y=null;st.q='';st.who=null;document.getElementById('q').value='';typesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'));drawHist();render();document.getElementById('nl').textContent='Showing all co-authors';window.__clrSel&&__clrSel()};
+}
+document.getElementById('pubs').addEventListener('click',async e=>{const b=e.target.closest('.cite');if(!b)return;try{await navigator.clipboard.writeText(apa(all[+b.dataset.i]));toast('Citation copied')}catch(err){toast('Copy not allowed here')}});
+/* histogram */
+const ys=all.map(p=>p.y),y0=Math.min(...ys),y1=Math.max(...ys),H=document.getElementById('hist');
+function drawHist(){const cnt={};ys.forEach(y=>cnt[y]=(cnt[y]||0)+1);const mx=Math.max(...Object.values(cnt));
+  let h='';for(let y=y0;y<=y1;y++){const n=cnt[y]||0;h+=`<button style="height:${n?Math.max(8,n/mx*100):4}%" ${n?'':'disabled'} data-y="${y}" aria-pressed="${st.y===y}" title="${y}: ${n} item${n===1?'':'s'}" aria-label="${y}, ${n} items"></button>`}H.innerHTML=h;
+  document.getElementById('hlab').innerHTML=`<span>${y0}</span><span>${y1}</span>`}
+H.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b||b.disabled)return;const y=+b.dataset.y;st.y=st.y===y?null:y;drawHist();render()});
+drawHist();render();
+/* co-author network */
+const splitA=a=>a.replace(/&/g,',').split(/,\s*(?=[A-Z][a-z]|van |Van |De )/).map(s=>s.trim().replace(/,$/,'')).filter(s=>s.length>1);
+const nodes=new Map(),edges=new Map();
+for(const p of all){if(!p.a)continue;const au=[...new Set(splitA(p.a))];
+  for(const n of au){const key=n.toLowerCase().replace(/^van /,'').replace(/^(\w[\w ]*?), (\w).*$/,'$1 $2');if(!nodes.has(key))nodes.set(key,{name:n,c:0});nodes.get(key).c++}
+  for(let i=0;i<au.length;i++)for(let j=i+1;j<au.length;j++){const k=[au[i],au[j]].map(s=>s.toLowerCase().replace(/^van /,'').replace(/^(\w[\w ]*?), (\w).*$/,'$1 $2')).sort().join('|');edges.set(k,(edges.get(k)||0)+1)}}
+const N=[...nodes.entries()].map(([k,v],i)=>({k,...v,me:k==='yuan y',x:Math.cos(i)*120,y:Math.sin(i)*120,vx:0,vy:0}));
+const idx=Object.fromEntries(N.map((n,i)=>[n.k,i]));
+const E=[...edges.entries()].map(([k,w])=>{const [a,b]=k.split('|');return{a:idx[a],b:idx[b],w}}).filter(e=>e.a!=null&&e.b!=null);
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let W=0,Hh=0,hov=null,sel=null,ph=0;window.__clrSel=()=>{sel=null};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const me=N.find(n=>n.me),co=N.filter(n=>!n.me).sort((a,b)=>b.c-a.c||a.name.localeCompare(b.name));
+co.forEach((n,i)=>{n.ring=n.c>1?0:1;});
+const r0=co.filter(n=>n.ring===0),r1=co.filter(n=>n.ring===1);
+r0.forEach((n,i)=>n.ang=-Math.PI/2+i/r0.length*Math.PI*2);
+r1.forEach((n,i)=>n.ang=-Math.PI/2+(i+.5)/r1.length*Math.PI*2);
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;ctx.setTransform(d,0,0,d,0,0)}
+function place(){const cx=W/2,cy=Hh/2,R=Math.min(W*.3,Hh*.42);me.px=cx;me.py=cy;
+  for(const n of co){const rr=(n.ring?R:R*.5)+Math.sin(ph+n.ang*3)*3;n.px=cx+Math.cos(n.ang)*rr*(W>Hh?1.12:1);n.py=cy+Math.sin(n.ang)*rr}}
+const R=n=>n.me?10:3.5+n.c*2;
+const C={};const rc=()=>{const g=getComputedStyle(document.documentElement);C.acc=g.getPropertyValue('--m').trim()||'#d71f2b';C.ink=g.getPropertyValue('--head').trim()||'#0a0a0a';C.mute=g.getPropertyValue('--mute').trim()||'#5e5e5e'};rc();addEventListener('themechange',()=>{rc();draw()});
+function draw(){if(!W)return;place();ctx.clearRect(0,0,W,Hh);const act=hov||sel;
+  for(const e of E){const a=N[e.a],b=N[e.b],on=act&&(a===act||b===act);if(act&&!on)ctx.globalAlpha=.25;ctx.strokeStyle=on?C.ink:(a.me||b.me)?C.ink+'55':C.acc+'33';ctx.lineWidth=on?1.6:Math.min(3,e.w*.9);ctx.beginPath();ctx.moveTo(a.px,a.py);
+    if(a.me||b.me)ctx.lineTo(b.px,b.py);else ctx.quadraticCurveTo(me.px,me.py,b.px,b.py);ctx.stroke();ctx.globalAlpha=1}
+  ctx.font='12px Geist, system-ui, sans-serif';ctx.textBaseline='middle';
+  for(const n of N){const on=n===act;ctx.beginPath();ctx.arc(n.px,n.py,R(n),0,7);ctx.fillStyle=n.me?C.acc:on?C.acc+'33':'#ffffff';ctx.shadowColor=C.acc;ctx.shadowBlur=n.me||on?14:0;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle=n.me?C.acc:C.ink;ctx.lineWidth=1.2;ctx.stroke();
+    const right=n.me||Math.cos(n.ang)>=0;ctx.textAlign=n.me?'center':right?'left':'right';ctx.fillStyle=on||n.me?C.ink:C.mute;
+    if(n.me)ctx.fillText(n.name,n.px,n.py+22);else if(W>420||on||n.c>1)ctx.fillText(n.name,n.px+(right?R(n)+5:-R(n)-5),n.py)}}
+const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+function loop(){ph+=.01;draw();requestAnimationFrame(loop)}
+size();if(RM)draw();else loop();
+const pick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const n of N){const d=Math.hypot(n.px-x,n.py-y);if(d<bd&&d<R(n)+14){bd=d;best=n}}return best};
+cv.addEventListener('pointermove',e=>{hov=pick(e);cv.style.cursor=hov?'pointer':'default';if(RM)draw()});
+cv.addEventListener('click',e=>{const p=pick(e);if(!p)return;sel=p.me||sel===p?null:p;st.who=sel?sel.name:null;document.getElementById('nl').textContent=sel?`Papers with ${sel.name} (${sel.c}) · click again to clear`:'Showing all co-authors';render();if(RM)draw()});
+cv.addEventListener('pointerleave',()=>{hov=null;if(RM)draw()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice · Yingjie Yuan</title>
+<meta name="claude:search" content="A personal academic homepage for an organizational behaviour researcher in a slim dark cyberpunk style, with an black-and-white photograph of hillside steps behind faint scanlines. Visitors move between bio, research, practice, education and personal pages, filter publications, explore a co-author network and open a photo lightbox. It resembles a sci-fi HUD crossed with a faculty profile.">
+<meta name="description" content="Yingjie Yuan, Assistant Professor of HRM & Organizational Behaviour at the University of Groningen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/hud.css">
+
+
+</head>
+<body data-page="practice">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="me" href="index.html">Yingjie Yuan</a>
+  <ul><li><a data-p="bio" href="bio.html">Bio</a></li><li><a data-p="research" href="research.html">Research</a></li><li><a data-p="practice" href="practice.html">Practice</a></li><li><a data-p="education" href="education.html">Education</a></li><li><a data-p="personal" href="personal.html">Personal</a></li></ul>
+  <span class="clock" id="clock" aria-hidden="true"></span>
+</div></nav>
+<header class="hero sub"><img class="bg" src="img/personal/p2.jpg" alt="">
+<div class="wrap"><h1 class="dot" data-decipher>Practice</h1><p>What the research means at work: short videos for practitioners in different fields, and pieces written for the HRM &amp; OB blog of the University of Groningen.</p></div>
+<div class="wrap"><p class="credit">Photo: Yingjie Yuan</p></div></header>
+<main id="main">
+<section class="band"><div class="wrap">
+  <div class="sh rv"><h2>Research in motion</h2><span class="meta">Videos · coming soon</span></div>
+  <p class="mute" style="margin:6px 0 0;font-size:14.5px;max-width:66ch">Short videos that turn findings into implications for practitioners in different fields. Pick a domain to see what a study means for your work.</p>
+  <div class="tools" role="group" aria-label="Filter videos by domain" id="doms"></div>
+  <div class="posts" id="vids"></div>
+  <div class="sh rv" style="margin-top:48px"><h2>Writing for practice</h2><span class="meta">2017 – 2021</span></div>
+  <div class="tools" role="group" aria-label="Filter by topic" id="topics"></div>
+  <p class="count" id="pc" aria-live="polite"></p>
+  <div class="posts" id="posts"></div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="yr">2026</span> Yingjie Yuan · University of Groningen · <a href="mailto:yingjie.yuan@rug.nl">yingjie.yuan@rug.nl</a><br>
+Photos: Yingjie Yuan. Painting on the Personal page: Alida Pott (De Ploeg), <i>Boomgaard Blauwborgje</i> (1920), Groninger Museum, public domain via <a href="https://commons.wikimedia.org/wiki/File:Boomgaard_Blauwborgje.jpg">Wikimedia Commons</a>.</div></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<a class="fab" href="mailto:yingjie.yuan@rug.nl"><img src="img/profile.jpg" alt=""><span>Email me</span></a>
+<script>{const ck=document.getElementById("clock");const tick=()=>{try{ck.textContent="GRN[NL] "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"Europe/Amsterdam"})}catch(e){}};tick();setInterval(tick,20000)}</script>
+<script>
+{
+const TAG=[['Teams'],['Leadership','Teams'],['Leadership'],['Teams','Star performers'],['Networking'],['Networking']];
+const P=posts.map((p,i)=>({d:p[0],q:p[1],u:BLOG+p[2],tags:TAG[i]}));
+const topics=['All','Teams','Leadership','Networking','Star performers'];
+const tEl=document.getElementById('topics');
+tEl.innerHTML=topics.map(t=>`<button class="chip" aria-pressed="${t==='All'}" data-t="${t}">${t}</button>`).join('');
+const K=['k-c','k-m','k-y','k-v'];
+document.getElementById('posts').innerHTML=P.map((p,i)=>`<a class="post hud rv ${K[i%4]}" href="${esc(p.u)}" data-tags="${p.tags.join('|')}"><span class="ph" aria-hidden="true">${esc(p.tags[0])}</span><span class="d">${esc(p.d||'HRM & OB blog')} · ${p.tags.join(', ')}</span><span class="q">${esc(p.q)}</span><span class="r"><span>Read on the blog</span><span class="dots" aria-hidden="true">●●●</span></span></a>`).join('');
+reveal();
+const show=t=>{let n=0;document.querySelectorAll('.post').forEach(a=>{const on=t==='All'||a.dataset.tags.split('|').includes(t);a.hidden=!on;if(on){n++;a.classList.add('in')}});document.getElementById('pc').textContent=`${n} of ${P.length} posts`};
+tEl.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.t)});
+show('All');
+/* videos */
+const V=window.videos||[],D=window.videoDomains||[];
+const dEl=document.getElementById('doms'),vEl=document.getElementById('vids');
+const doms=['All',...new Set([...V.map(v=>v.domain),...D])];
+dEl.innerHTML=doms.map(d=>`<button class="chip" aria-pressed="${d==='All'}" data-d="${esc(d)}">${esc(d)}</button>`).join('');
+const card=(v,i)=>`<article class="post hud ${K[i%4]}" style="padding:0;overflow:hidden">${v.src?`<video controls preload="none" ${v.poster?`poster="${esc(v.poster)}"`:''} style="width:100%;aspect-ratio:16/9;background:#000;display:block"><source src="${esc(v.src)}" type="video/mp4"></video>`:`<a href="${esc(v.url||'#')}" style="display:grid;place-items:center;aspect-ratio:16/9;background:#0a0a0a;color:#ffffff;text-decoration:none;font:600 15px 'Chakra Petch',sans-serif">▶ Watch</a>`}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"><span class="d">${esc(v.domain)}${v.paper?' · '+esc(v.paper):''}</span><span class="q">${esc(v.title)}</span>${v.finding?`<span class="mute" style="font-size:14px">${esc(v.finding)}</span>`:''}</div></article>`;
+const soon=d=>`<article class="post hud k-v" style="border-style:dashed"><span class="ph" aria-hidden="true">Coming soon</span><span class="d">${d==='All'?'Coming soon':esc(d)+' · coming soon'}</span><span class="q">${d==='All'?'The first videos are in production':'Videos for '+esc(d.toLowerCase())+' are on the way'}</span><span class="mute" style="font-size:14px">Each video takes one finding, such as how teams select ideas or why stars help or hurt, and shows what it means in a specific field.</span></article>`;
+const showV=d=>{const L=V.filter(v=>d==='All'||v.domain===d);vEl.innerHTML=L.length?L.map(card).join(''):soon(d)};
+dEl.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showV(b.dataset.d)});
+showV('All');
+}
+</script>
+</body>
+</html>
