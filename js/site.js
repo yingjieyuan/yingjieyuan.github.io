@@ -48,9 +48,12 @@ document.querySelectorAll('[data-count]').forEach(el => {
   ob.observe(el);
 });
 
+/* translation helper: window.TR is set per language in the page head */
+window.tr = (s, ...a) => String((window.TR && window.TR[s]) || s).replace(/\{(\d)\}/g, (_, i) => a[+i]);
+
 /* toast */
 window.toast = msg => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1600); };
-document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Copied'); } catch (e) { toast('Copy not allowed here'); } }));
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast(tr('Copied')); } catch (e) { toast(tr('Copy not allowed here')); } }));
 
 /* escape helper */
 window.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -31,6 +31,7 @@ def page(key, title, desc, hero, body, scripts=''):
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/hud.css">
 {FONTJS}
+<!--HEADI18N-->
 
 </head>
 <body data-page="{key}">
@@ -38,6 +39,7 @@ def page(key, title, desc, hero, body, scripts=''):
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="me" href="index.html">Yingjie Yuan</a>
   <ul>{nav}</ul>
+  <!--LANGSW-->
   <span class="clock" id="clock" aria-hidden="true"></span>
 </div></nav>
 {hero}
@@ -116,7 +118,7 @@ home_body = f'''<section class="band"><div class="wrap">
 </div></section>'''
 home_js = '''<script>
 {
-const words=['team creativity','social network dynamics','team information processes','knowledge transfer','star performers','idea selection'];
+const words=['team creativity','social network dynamics','team information processes','knowledge transfer','star performers','idea selection'].map(w=>tr(w));
 const el=document.getElementById('typed');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let w=0,i=words[0].length,del=true;
@@ -174,7 +176,7 @@ const T=[['work','2016 to present','Assistant Professor of HRM & OB','University
  ['edu','Fall 2006','Exchange program','Singapore Management University'],
  ['edu','2004 to 2008','B.S., Information Science and Information Systems (minor Economics)','Wuhan University, China']];
 const tl=document.getElementById('tl');
-const draw=f=>{tl.innerHTML=T.filter(t=>f==='all'||t[0]===f).map(t=>`<li><div class="when">${esc(t[1])}</div><div class="what">${esc(t[2])}</div><div class="mute">${esc(t[3])}</div></li>`).join('')};
+const draw=f=>{tl.innerHTML=T.filter(t=>f==='all'||t[0]===f).map(t=>`<li><div class="when">${esc(tr(t[1]))}</div><div class="what">${esc(tr(t[2]))}</div><div class="mute">${esc(tr(t[3]))}</div></li>`).join('')};
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
 draw('all');
 }
@@ -207,27 +209,27 @@ res_body = '''<section class="band"><div class="wrap">
 </div></section>'''
 res_js = r'''<script>
 {
-const TY={arts:'Journal article',chaps:'Book chapter',confs:'Conference',early:'Earlier work'};
+const TY={arts:tr('Journal article'),chaps:tr('Book chapter'),confs:tr('Conference'),early:tr('Earlier work')};
 const all=[];for(const k of Object.keys(TY))for(const p of window[k])all.push({k,y:p[0],a:p[1],t:p[2],v:p[3],x:p[4],d:p[5]});
 const st={k:'all',y:null,q:'',who:null};
 const typesEl=document.getElementById('types');
-typesEl.innerHTML=[['all','All'],...Object.entries(TY)].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+typesEl.innerHTML=[['all',tr('All')],...Object.entries(TY)].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
 typesEl.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.k=b.dataset.k;typesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.toLowerCase();render()});
 const apa=p=>`${p.a?p.a+' ':''}(${p.y}). ${p.t} ${p.v}${p.x?', '+p.x:'.'}${p.d?' https://doi.org/'+p.d:''}`;
 const fmtA=a=>esc(a).replace(/Yuan, Y\./g,'<b>Yuan, Y.</b>');
 function render(){
   const L=all.filter(p=>(st.k==='all'||p.k===st.k)&&(st.y===null||p.y===st.y)&&(!st.who||p.a.includes(st.who))&&(!st.q||(p.a+p.t+p.v).toLowerCase().includes(st.q)));
-  document.getElementById('pubs').innerHTML=L.map((p,i)=>`<li><span class="yr">${p.y}</span><span>${p.a?fmtA(p.a)+' ':''}<span class="t">${esc(p.t)}</span> <span class="v">${esc(p.v)}</span>${p.x?', '+esc(p.x):'.'} ${p.d?`<a class="doi" href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}<button class="cite" data-i="${all.indexOf(p)}">Copy citation</button></span><span class="tag">${TY[p.k]}</span></li>`).join('')||'<li><span></span><span class="mute">No publications match. Clear the search or filters.</span></li>';
-  const parts=[st.k!=='all'?TY[st.k]:'',st.y?String(st.y):'',st.who?'with '+st.who:'',st.q?'“'+st.q+'”':''].filter(Boolean);
-  document.getElementById('count').innerHTML=`${L.length} of ${all.length} items${parts.length?' · '+esc(parts.join(' · '))+' · <a href="#" id="clr">clear filters</a>':''}`;
-  const c=document.getElementById('clr');if(c)c.onclick=e=>{e.preventDefault();st.k='all';st.y=null;st.q='';st.who=null;document.getElementById('q').value='';typesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'));drawHist();render();document.getElementById('nl').textContent='Showing all co-authors';window.__clrSel&&__clrSel()};
+  document.getElementById('pubs').innerHTML=L.map((p,i)=>`<li><span class="yr">${p.y}</span><span>${p.a?fmtA(p.a)+' ':''}<span class="t">${esc(p.t)}</span> <span class="v">${esc(p.v)}</span>${p.x?', '+esc(p.x):'.'} ${p.d?`<a class="doi" href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:''}<button class="cite" data-i="${all.indexOf(p)}">${tr('Copy citation')}</button></span><span class="tag">${TY[p.k]}</span></li>`).join('')||`<li><span></span><span class="mute">${tr('No publications match. Clear the search or filters.')}</span></li>`;
+  const parts=[st.k!=='all'?TY[st.k]:'',st.y?String(st.y):'',st.who?tr('with {0}',st.who):'',st.q?'“'+st.q+'”':''].filter(Boolean);
+  document.getElementById('count').innerHTML=`${tr('{0} of {1} items',L.length,all.length)}${parts.length?' · '+esc(parts.join(' · '))+' · <a href="#" id="clr">'+tr('clear filters')+'</a>':''}`;
+  const c=document.getElementById('clr');if(c)c.onclick=e=>{e.preventDefault();st.k='all';st.y=null;st.q='';st.who=null;document.getElementById('q').value='';typesEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'));drawHist();render();document.getElementById('nl').textContent=tr('Showing all co-authors');window.__clrSel&&__clrSel()};
 }
-document.getElementById('pubs').addEventListener('click',async e=>{const b=e.target.closest('.cite');if(!b)return;try{await navigator.clipboard.writeText(apa(all[+b.dataset.i]));toast('Citation copied')}catch(err){toast('Copy not allowed here')}});
+document.getElementById('pubs').addEventListener('click',async e=>{const b=e.target.closest('.cite');if(!b)return;try{await navigator.clipboard.writeText(apa(all[+b.dataset.i]));toast(tr('Citation copied'))}catch(err){toast(tr('Copy not allowed here'))}});
 /* histogram */
 const ys=all.map(p=>p.y),y0=Math.min(...ys),y1=Math.max(...ys),H=document.getElementById('hist');
 function drawHist(){const cnt={};ys.forEach(y=>cnt[y]=(cnt[y]||0)+1);const mx=Math.max(...Object.values(cnt));
-  let h='';for(let y=y0;y<=y1;y++){const n=cnt[y]||0;h+=`<button style="height:${n?Math.max(8,n/mx*100):4}%" ${n?'':'disabled'} data-y="${y}" aria-pressed="${st.y===y}" title="${y}: ${n} item${n===1?'':'s'}" aria-label="${y}, ${n} items"></button>`}H.innerHTML=h;
+  let h='';for(let y=y0;y<=y1;y++){const n=cnt[y]||0;h+=`<button style="height:${n?Math.max(8,n/mx*100):4}%" ${n?'':'disabled'} data-y="${y}" aria-pressed="${st.y===y}" title="${tr(n===1?'{0}: 1 item':'{0}: {1} items',y,n)}" aria-label="${tr(n===1?'{0}: 1 item':'{0}: {1} items',y,n)}"></button>`}H.innerHTML=h;
   document.getElementById('hlab').innerHTML=`<span>${y0}</span><span>${y1}</span>`}
 H.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b||b.disabled)return;const y=+b.dataset.y;st.y=st.y===y?null:y;drawHist();render()});
 drawHist();render();
@@ -264,7 +266,7 @@ function loop(){ph+=.01;draw();requestAnimationFrame(loop)}
 size();if(RM)draw();else loop();
 const pick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const n of N){const d=Math.hypot(n.px-x,n.py-y);if(d<bd&&d<R(n)+14){bd=d;best=n}}return best};
 cv.addEventListener('pointermove',e=>{hov=pick(e);cv.style.cursor=hov?'pointer':'default';if(RM)draw()});
-cv.addEventListener('click',e=>{const p=pick(e);if(!p)return;sel=p.me||sel===p?null:p;st.who=sel?sel.name:null;document.getElementById('nl').textContent=sel?`Papers with ${sel.name} (${sel.c}) · click again to clear`:'Showing all co-authors';render();if(RM)draw()});
+cv.addEventListener('click',e=>{const p=pick(e);if(!p)return;sel=p.me||sel===p?null:p;st.who=sel?sel.name:null;document.getElementById('nl').textContent=sel?tr('Papers with {0} ({1}) · click again to clear',sel.name,sel.c):tr('Showing all co-authors');render();if(RM)draw()});
 cv.addEventListener('pointerleave',()=>{hov=null;if(RM)draw()});
 }
 </script>'''
@@ -286,20 +288,20 @@ const TAG=[['Teams'],['Leadership','Teams'],['Leadership'],['Teams','Star perfor
 const P=posts.map((p,i)=>({d:p[0],q:p[1],u:BLOG+p[2],tags:TAG[i]}));
 const topics=['All','Teams','Leadership','Networking','Star performers'];
 const tEl=document.getElementById('topics');
-tEl.innerHTML=topics.map(t=>`<button class="chip" aria-pressed="${t==='All'}" data-t="${t}">${t}</button>`).join('');
+tEl.innerHTML=topics.map(t=>`<button class="chip" aria-pressed="${t==='All'}" data-t="${t}">${tr(t)}</button>`).join('');
 const K=['k-c','k-m','k-y','k-v'];
-document.getElementById('posts').innerHTML=P.map((p,i)=>`<a class="post hud rv ${K[i%4]}" href="${esc(p.u)}" data-tags="${p.tags.join('|')}"><span class="ph" aria-hidden="true">${esc(p.tags[0])}</span><span class="d">${esc(p.d||'HRM & OB blog')} · ${p.tags.join(', ')}</span><span class="q">${esc(p.q)}</span><span class="r"><span>Read on the blog</span><span class="dots" aria-hidden="true">●●●</span></span></a>`).join('');
+document.getElementById('posts').innerHTML=P.map((p,i)=>`<a class="post hud rv ${K[i%4]}" href="${esc(p.u)}" data-tags="${p.tags.join('|')}"><span class="ph" aria-hidden="true">${esc(tr(p.tags[0]))}</span><span class="d">${esc(p.d?tr(p.d):tr('HRM & OB blog'))} · ${p.tags.map(tr).join(', ')}</span><span class="q">${esc(p.q)}</span><span class="r"><span>${tr('Read on the blog')}</span><span class="dots" aria-hidden="true">●●●</span></span></a>`).join('');
 reveal();
-const show=t=>{let n=0;document.querySelectorAll('.post').forEach(a=>{const on=t==='All'||a.dataset.tags.split('|').includes(t);a.hidden=!on;if(on){n++;a.classList.add('in')}});document.getElementById('pc').textContent=`${n} of ${P.length} posts`};
+const show=t=>{let n=0;document.querySelectorAll('.post').forEach(a=>{const on=t==='All'||a.dataset.tags.split('|').includes(t);a.hidden=!on;if(on){n++;a.classList.add('in')}});document.getElementById('pc').textContent=tr('{0} of {1} posts',n,P.length)};
 tEl.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.t)});
 show('All');
 /* videos */
 const V=window.videos||[],D=window.videoDomains||[];
 const dEl=document.getElementById('doms'),vEl=document.getElementById('vids');
 const doms=['All',...new Set([...V.map(v=>v.domain),...D])];
-dEl.innerHTML=doms.map(d=>`<button class="chip" aria-pressed="${d==='All'}" data-d="${esc(d)}">${esc(d)}</button>`).join('');
-const card=(v,i)=>`<article class="post hud ${K[i%4]}" style="padding:0;overflow:hidden">${v.src?`<video controls preload="none" ${v.poster?`poster="${esc(v.poster)}"`:''} style="width:100%;aspect-ratio:16/9;background:#000;display:block"><source src="${esc(v.src)}" type="video/mp4"></video>`:`<a href="${esc(v.url||'#')}" style="display:grid;place-items:center;aspect-ratio:16/9;background:#0a0a0a;color:#ffffff;text-decoration:none;font:600 15px 'Chakra Petch',sans-serif">▶ Watch</a>`}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"><span class="d">${esc(v.domain)}${v.paper?' · '+esc(v.paper):''}</span><span class="q">${esc(v.title)}</span>${v.finding?`<span class="mute" style="font-size:14px">${esc(v.finding)}</span>`:''}</div></article>`;
-const soon=d=>`<article class="post hud k-v" style="border-style:dashed"><span class="ph" aria-hidden="true">Coming soon</span><span class="d">${d==='All'?'Coming soon':esc(d)+' · coming soon'}</span><span class="q">${d==='All'?'The first videos are in production':'Videos for '+esc(d.toLowerCase())+' are on the way'}</span><span class="mute" style="font-size:14px">Each video takes one finding, such as how teams select ideas or why stars help or hurt, and shows what it means in a specific field.</span></article>`;
+dEl.innerHTML=doms.map(d=>`<button class="chip" aria-pressed="${d==='All'}" data-d="${esc(d)}">${esc(tr(d))}</button>`).join('');
+const card=(v,i)=>`<article class="post hud ${K[i%4]}" style="padding:0;overflow:hidden">${v.src?`<video controls preload="none" ${v.poster?`poster="${esc(v.poster)}"`:''} style="width:100%;aspect-ratio:16/9;background:#000;display:block"><source src="${esc(v.src)}" type="video/mp4"></video>`:`<a href="${esc(v.url||'#')}" style="display:grid;place-items:center;aspect-ratio:16/9;background:#0a0a0a;color:#ffffff;text-decoration:none;font:600 15px 'Chakra Petch',sans-serif">▶ ${tr('Watch')}</a>`}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"><span class="d">${esc(tr(v.domain))}${v.paper?' · '+esc(v.paper):''}</span><span class="q">${esc(v.title)}</span>${v.finding?`<span class="mute" style="font-size:14px">${esc(v.finding)}</span>`:''}</div></article>`;
+const soon=d=>`<article class="post hud k-v" style="border-style:dashed"><span class="ph" aria-hidden="true">${tr('Coming soon')}</span><span class="d">${d==='All'?tr('Coming soon'):tr('{0} · coming soon',esc(tr(d)))}</span><span class="q">${d==='All'?tr('The first videos are in production'):tr('Videos for {0} are on the way',esc(tr(d).toLowerCase()))}</span><span class="mute" style="font-size:14px">${tr('Each video takes one finding, such as how teams select ideas or why stars help or hurt, and shows what it means in a specific field.')}</span></article>`;
 const showV=d=>{const L=V.filter(v=>d==='All'||v.domain===d);vEl.innerHTML=L.length?L.map(card).join(''):soon(d)};
 dEl.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showV(b.dataset.d)});
 showV('All');
@@ -348,8 +350,8 @@ pers_body = '''<section class="band"><div class="wrap">
 pers_js = '''<script>
 {
 const n=6,g=document.getElementById('gal'),lb=document.getElementById('lb'),im=document.getElementById('lim');let cur=0;
-g.innerHTML=Array.from({length:n},(_,i)=>`<button class="rv" data-i="${i}" aria-label="Open photo ${i+1} of ${n}"><img src="img/personal/p${i+1}.jpg" alt="Personal photograph ${i+1}" loading="lazy"></button>`).join('');reveal();
-const show=i=>{cur=(i+n)%n;im.src=`img/personal/p${cur+1}.jpg`;im.alt=`Personal photograph ${cur+1}`;document.getElementById('li').textContent=`${cur+1} / ${n}`};
+g.innerHTML=Array.from({length:n},(_,i)=>`<button class="rv" data-i="${i}" aria-label="${tr('Open photo {0} of {1}',i+1,n)}"><img src="img/personal/p${i+1}.jpg" alt="${tr('Personal photograph {0}',i+1)}" loading="lazy"></button>`).join('');reveal();
+const show=i=>{cur=(i+n)%n;im.src=`img/personal/p${cur+1}.jpg`;im.alt=tr('Personal photograph {0}',cur+1);document.getElementById('li').textContent=`${cur+1} / ${n}`};
 g.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;show(+b.dataset.i);lb.showModal()});
 document.getElementById('lp').onclick=()=>show(cur-1);document.getElementById('ln').onclick=()=>show(cur+1);document.getElementById('lx').onclick=()=>lb.close();
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
@@ -366,6 +368,13 @@ pages = {
  'education.html': page('education', 'Education · Yingjie Yuan', DESC, subhero('Education', 'Teaching by level: what each level is about, then the courses and their codes.'), edu_body),
  'personal.html': page('personal', 'Personal · Yingjie Yuan', DESC, subhero('Personal', 'Places, light and a few things seen along the way. Click a photo to enlarge it.'), pers_body, pers_js),
 }
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import i18n
 for name, html in pages.items():
-    (ROOT / name).write_text(html)
-print('built', list(pages))
+    (ROOT / name).write_text(i18n.localize(html, 'en', name))
+    for lang in i18n.LANGS:
+        (ROOT / lang).mkdir(exist_ok=True)
+        (ROOT / lang / name).write_text(i18n.localize(html, lang, name))
+i18n.check(pages)
+print('built', list(pages), 'in', ['en'] + i18n.LANGS)

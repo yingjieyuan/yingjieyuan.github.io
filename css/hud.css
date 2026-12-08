@@ -75,3 +75,11 @@ footer{background:#fff;border-top:1px solid #000}
 footer a{color:#000}
 .hero.home>.wrap:last-child{display:none}
 body,input,button,select,textarea{font-family:var(--fb)}
+/* language switch in the top menu */
+nav.top .lang{display:flex;gap:2px;margin-left:0;font:500 12px var(--fl)}
+nav.top .lang a{padding:4px 6px;color:var(--ink);text-decoration:none;border:1px solid transparent;line-height:1}
+nav.top .lang a:hover{border-color:#000}
+nav.top .lang a[aria-current]{background:#000;color:#fff}
+/* Chinese pages: CJK fallback for text and titles */
+:root:lang(zh-CN){--fh:Geist,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--fb:Geist,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--ft:Doto,"Noto Sans SC","PingFang SC",sans-serif}
+:root:lang(zh-CN) .hero.sub h1{font-weight:700;letter-spacing:.08em}

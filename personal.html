@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/hud.css">
 
+<link rel="alternate" hreflang="en" href="https://yingjieyuan.github.io/personal.html">
+<link rel="alternate" hreflang="nl" href="https://yingjieyuan.github.io/nl/personal.html">
+<link rel="alternate" hreflang="zh-CN" href="https://yingjieyuan.github.io/zh/personal.html">
+<link rel="alternate" hreflang="x-default" href="https://yingjieyuan.github.io/personal.html">
 
 </head>
 <body data-page="personal">
@@ -18,6 +22,7 @@
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="me" href="index.html">Yingjie Yuan</a>
   <ul><li><a data-p="bio" href="bio.html">Bio</a></li><li><a data-p="research" href="research.html">Research</a></li><li><a data-p="practice" href="practice.html">Practice</a></li><li><a data-p="education" href="education.html">Education</a></li><li><a data-p="personal" href="personal.html">Personal</a></li></ul>
+  <div class="lang" role="navigation" aria-label="Language"><a href="personal.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="nl/personal.html" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="zh/personal.html" hreflang="zh-CN" lang="zh-CN" title="简体中文">中文</a></div>
   <span class="clock" id="clock" aria-hidden="true"></span>
 </div></nav>
 <header class="hero sub"><img class="bg" src="img/personal/p2.jpg" alt="">
@@ -44,8 +49,8 @@ Photos: Yingjie Yuan. Painting on the Personal page: Alida Pott (De Ploeg), <i>B
 <script>
 {
 const n=6,g=document.getElementById('gal'),lb=document.getElementById('lb'),im=document.getElementById('lim');let cur=0;
-g.innerHTML=Array.from({length:n},(_,i)=>`<button class="rv" data-i="${i}" aria-label="Open photo ${i+1} of ${n}"><img src="img/personal/p${i+1}.jpg" alt="Personal photograph ${i+1}" loading="lazy"></button>`).join('');reveal();
-const show=i=>{cur=(i+n)%n;im.src=`img/personal/p${cur+1}.jpg`;im.alt=`Personal photograph ${cur+1}`;document.getElementById('li').textContent=`${cur+1} / ${n}`};
+g.innerHTML=Array.from({length:n},(_,i)=>`<button class="rv" data-i="${i}" aria-label="${tr('Open photo {0} of {1}',i+1,n)}"><img src="img/personal/p${i+1}.jpg" alt="${tr('Personal photograph {0}',i+1)}" loading="lazy"></button>`).join('');reveal();
+const show=i=>{cur=(i+n)%n;im.src=`img/personal/p${cur+1}.jpg`;im.alt=tr('Personal photograph {0}',cur+1);document.getElementById('li').textContent=`${cur+1} / ${n}`};
 g.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;show(+b.dataset.i);lb.showModal()});
 document.getElementById('lp').onclick=()=>show(cur-1);document.getElementById('ln').onclick=()=>show(cur+1);document.getElementById('lx').onclick=()=>lb.close();
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});

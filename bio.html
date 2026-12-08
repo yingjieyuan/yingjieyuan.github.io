@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/hud.css">
 
+<link rel="alternate" hreflang="en" href="https://yingjieyuan.github.io/bio.html">
+<link rel="alternate" hreflang="nl" href="https://yingjieyuan.github.io/nl/bio.html">
+<link rel="alternate" hreflang="zh-CN" href="https://yingjieyuan.github.io/zh/bio.html">
+<link rel="alternate" hreflang="x-default" href="https://yingjieyuan.github.io/bio.html">
 
 </head>
 <body data-page="bio">
@@ -18,6 +22,7 @@
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="me" href="index.html">Yingjie Yuan</a>
   <ul><li><a data-p="bio" href="bio.html">Bio</a></li><li><a data-p="research" href="research.html">Research</a></li><li><a data-p="practice" href="practice.html">Practice</a></li><li><a data-p="education" href="education.html">Education</a></li><li><a data-p="personal" href="personal.html">Personal</a></li></ul>
+  <div class="lang" role="navigation" aria-label="Language"><a href="bio.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="nl/bio.html" hreflang="nl" lang="nl" title="Nederlands">NL</a><a href="zh/bio.html" hreflang="zh-CN" lang="zh-CN" title="简体中文">中文</a></div>
   <span class="clock" id="clock" aria-hidden="true"></span>
 </div></nav>
 <header class="hero sub"><img class="bg" src="img/personal/p2.jpg" alt="">
@@ -75,7 +80,7 @@ const T=[['work','2016 to present','Assistant Professor of HRM & OB','University
  ['edu','Fall 2006','Exchange program','Singapore Management University'],
  ['edu','2004 to 2008','B.S., Information Science and Information Systems (minor Economics)','Wuhan University, China']];
 const tl=document.getElementById('tl');
-const draw=f=>{tl.innerHTML=T.filter(t=>f==='all'||t[0]===f).map(t=>`<li><div class="when">${esc(t[1])}</div><div class="what">${esc(t[2])}</div><div class="mute">${esc(t[3])}</div></li>`).join('')};
+const draw=f=>{tl.innerHTML=T.filter(t=>f==='all'||t[0]===f).map(t=>`<li><div class="when">${esc(tr(t[1]))}</div><div class="what">${esc(tr(t[2]))}</div><div class="mute">${esc(tr(t[3]))}</div></li>`).join('')};
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
 draw('all');
 }

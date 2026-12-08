@@ -12,6 +12,12 @@ Static site served by GitHub Pages. No build step is needed to publish: whatever
 - **Styles:** `css/site.css` (base) and `css/hud.css` (theme). Fonts: Doto for page titles, Geist for text, Geist Mono for labels.
 - **Photos:** `img/personal/p1.jpg` to `p6.jpg`; profile photo `img/profile.jpg`.
 
+## Languages
+English is the main version, at the root of the site. Dutch and Chinese copies are in `nl/` and `zh/`, with a language switch (EN · NL · 中文) in the top menu.
+- All translations are in `tools/i18n.py`: page text in `PAGE`, and text shown by scripts (filters, timeline, buttons) in `JS`.
+- Run `python3 tools/build.py` after any change. It rebuilds all three languages and warns if a translated snippet no longer matches the English page.
+- Publication titles, course names and blog titles stay in English, as in the originals.
+
 ## Credits
 - Painting on the Personal page: Alida Pott (De Ploeg), *Boomgaard Blauwborgje* (1920), Groninger Museum. Public domain, via Wikimedia Commons.
 - 3D sculpture uses three.js (MIT licence, `js/vendor/three.LICENSE.txt`).
