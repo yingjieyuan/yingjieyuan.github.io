@@ -273,6 +273,18 @@ JS = {
  },
 }
 
+# Chinese pages use the Chinese name; publications keep the English author format.
+ZH_NAME = [
+ ('<h1 data-decipher>Yingjie Yuan</h1>', '<h1 data-decipher>袁颖洁</h1>'),
+ ('href="index.html">Yingjie Yuan</a>', 'href="index.html">袁颖洁 <span class="mute">Yingjie Yuan</span></a>'),
+ ('<title>Yingjie Yuan</title>', '<title>袁颖洁 Yingjie Yuan</title>'),
+ (' · Yingjie Yuan</title>', ' · 袁颖洁</title>'),
+ ('</span> Yingjie Yuan · ', '</span> 袁颖洁 · '),
+ ('照片：Yingjie Yuan', '照片：袁颖洁'),
+ ('Yingjie Yuan 的肖像', '袁颖洁的肖像'),
+ ('content="Yingjie Yuan，', 'content="袁颖洁（Yingjie Yuan），'),
+]
+
 PAGES = ['index.html', 'bio.html', 'research.html', 'practice.html', 'education.html', 'personal.html']
 
 
@@ -303,6 +315,9 @@ def localize(html, lang, name):
             en = row[0]
             if en in html:
                 html = html.replace(en, row[col])
+        if lang == 'zh':
+            for en, zh in ZH_NAME:
+                html = html.replace(en, zh)
         html = html.replace('<html lang="en">', f'<html lang="{HTML_LANG[lang]}">')
         # assets live one folder up
         html = re.sub(r'''(["'`(])(css|js|img|videos)/''', r'\1../\2/', html)
