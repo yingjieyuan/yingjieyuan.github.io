@@ -159,7 +159,7 @@ PAGE = [
   '<span class="skip">搜索论文</span><input id="q" type="search" placeholder="搜索标题、合作者或期刊" aria-label="搜索论文">'),
 
  # practice
- ('<h2>Research in motion</h2><span class="meta">Videos · coming soon</span>', "<h2>Onderzoek in beweging</h2><span class=\"meta\">Video's · binnenkort</span>", '<h2>动起来的研究</h2><span class="meta">视频 · 即将推出</span>'),
+ ('<h2>Research in motion</h2><span class="meta">Videos · 2026</span>', "<h2>Onderzoek in beweging</h2><span class=\"meta\">Video's · 2026</span>", '<h2>动起来的研究</h2><span class="meta">视频 · 2026</span>'),
  ('Short videos that turn findings into implications for practitioners in different fields. Pick a domain to see what a study means for your work.',
   "Korte video's die onderzoeksresultaten vertalen naar lessen voor professionals in verschillende sectoren. Kies een sector om te zien wat een studie betekent voor uw werk.",
   '用短视频把研究发现转化为对不同领域从业者的启示。选择一个领域，看看研究对你的工作意味着什么。'),
@@ -224,6 +224,7 @@ JS = {
   'Teams': 'Teams', 'Leadership': 'Leiderschap', 'Networking': 'Netwerken', 'Star performers': 'Sterspelers',
   'HRM & OB blog': 'HRM & OB-blog', 'Read on the blog': 'Lees op de blog', '{0} of {1} posts': '{0} van {1} blogs',
   'January 2021': 'Januari 2021', 'February 2020': 'Februari 2020', 'May 2019': 'Mei 2019', 'October 2018': 'Oktober 2018', 'June 2017': 'Juni 2017',
+  'Management': 'Management', 'Based on': 'Gebaseerd op', 'Watch the video': 'Bekijk de video',
   'Healthcare': 'Zorg', 'Technology': 'Technologie', 'Education': 'Onderwijs', 'Public sector': 'Publieke sector', 'Creative industries': 'Creatieve sector', 'Finance': 'Financiële sector',
   'Watch': 'Bekijk', 'Coming soon': 'Binnenkort', '{0} · coming soon': '{0} · binnenkort', "The first videos are in production": "De eerste video's worden gemaakt",
   'Videos for {0} are on the way': "Video's voor de {0} komen eraan",
@@ -248,6 +249,7 @@ JS = {
   'Teams': '团队', 'Leadership': '领导力', 'Networking': '人脉网络', 'Star performers': '明星员工',
   'HRM & OB blog': 'HRM & OB 博客', 'Read on the blog': '在博客上阅读', '{0} of {1} posts': '共 {1} 篇，显示 {0} 篇',
   'January 2021': '2021 年 1 月', 'February 2020': '2020 年 2 月', 'May 2019': '2019 年 5 月', 'October 2018': '2018 年 10 月', 'June 2017': '2017 年 6 月',
+  'Management': '管理', 'Based on': '基于', 'Watch the video': '观看视频',
   'Healthcare': '医疗健康', 'Technology': '科技', 'Education': '教育', 'Public sector': '公共部门', 'Creative industries': '创意产业', 'Finance': '金融',
   'Watch': '观看', 'Coming soon': '即将推出', '{0} · coming soon': '{0} · 即将推出', 'The first videos are in production': '首批视频正在制作中',
   'Videos for {0} are on the way': '面向{0}领域的视频即将推出',

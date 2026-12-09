@@ -35,5 +35,9 @@ window.posts=[
    Example:
    {title:'Why teams pick the wrong ideas', domain:'Healthcare', finding:'Idea selection depends on who is visible in the team.', paper:'Yuan & Nijstad (2025)', src:'videos/idea-selection-healthcare.mp4', poster:'img/videos/idea-selection.jpg'}
 */
-window.videos=[];
-window.videoDomains=['Healthcare','Technology','Education','Public sector','Creative industries','Finance'];
+window.videos=[
+ {title:'Do family rituals help or hurt at work?', domain:'Management', featured:true, doi:'10.1037/apl0001410',
+  finding:'Shared dinners and holiday traditions go with more initiative at work through energy, and with less through working mainly for one\'s family. What that means for leading teams, and for working with family-oriented clients and partners.',
+  paper:'Jiang, Qin, van Knippenberg, Song, Liang, Wang & Yuan (2026), Journal of Applied Psychology', src:'videos/family-rituals-change.mp4', poster:'img/videos/family-rituals-change.jpg', length:'2:21'}
+];
+window.videoDomains=['Management','Healthcare','Technology','Education','Public sector','Creative industries','Finance'];

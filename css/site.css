@@ -173,3 +173,6 @@ footer a{color:var(--c)}
 .post .r{display:flex;justify-content:space-between}
 .sculpt{display:block}
 .sculpt canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+
+.post.vfeat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}.post.vfeat .vtxt{padding:22px 24px!important;gap:10px!important}.post.vfeat .q{font-size:1.35em}
+@media(max-width:760px){.post.vfeat{grid-template-columns:minmax(0,1fr)}}
