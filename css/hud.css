@@ -86,3 +86,11 @@ nav.top .lang a[aria-current]{background:#000;color:#fff}
 .hero.sub>.wrap:last-child{display:none}
 .hero.sub .wrap{padding-top:36px;padding-bottom:30px}
 .hero.sub h1{margin:0}
+/* larger profile photo on the home page, aligned with the name and buttons */
+.hero.home .wrap{align-items:center;gap:clamp(24px,3vw,44px)}
+.hero.home img.pf{width:clamp(170px,16vw,220px);aspect-ratio:3/4;box-shadow:8px 8px 0 var(--acid)}
+.hero.home .wrap>div{max-width:min(560px,46vw)}
+@media(max-width:760px){.hero.home img.pf{width:150px;box-shadow:6px 6px 0 var(--acid)}}
+/* no frame or offset shadow on the home photo */
+.hero.home img.pf,.hero img.pf{border:0;box-shadow:none;border-radius:0}
+@media(max-width:760px){.hero.home img.pf{box-shadow:none}}
