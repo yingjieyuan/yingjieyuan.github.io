@@ -188,8 +188,8 @@ bio_body = f'''<section class="band"><div class="wrap about">
   <div class="rv">
     <h2>Awards</h2>
     <ul class="list" style="margin-top:16px">
-      <li><span>Best Paper Proceedings, Academy of Management Annual Meeting, and finalist for the Best Paper Award, Managerial and Organizational Cognition Division<small>Yuan &amp; Nijstad, Whose ideas get selected?</small></span><span class="ev">2025</span></li>
-      <li><span>Best Dissertation-Based Paper Award, Organizational Behavior Division, Academy of Management, awarded to my PhD student Cheng Chen<small>Chen, Yuan, Berger &amp; Nijstad, The benefits of redundancy</small></span><span class="ev">2024</span></li>
+      <li><span>Best Paper Proceedings, Academy of Management Annual Meeting, and nominee for the Best Paper Award, Managerial and Organizational Cognition Division<small>Yuan &amp; Nijstad, Whose ideas get selected?</small></span><span class="ev">2025</span></li>
+      <li><span>Best Paper Proceedings, Academy of Management Annual Meeting, and Best Dissertation-Based Paper Award, Organizational Behavior Division, awarded to my PhD student Cheng Chen<small>Chen, Yuan, Berger &amp; Nijstad, The benefits of redundancy</small></span><span class="ev">2024</span></li>
       <li><span>Top Cited Article, Wiley, Journal of Occupational and Organizational Psychology<small>Yuan, Humphrey &amp; van Knippenberg (2022)</small></span><span class="ev">2024</span></li>
       <li><span>Editor Commendation, Journal of Business and Psychology<small>Yuan &amp; van Knippenberg (2022), one of 13 papers selected from about 1,000 submissions</small></span><span class="ev">2022</span></li>
       <li><span>Among the most-read articles of the British Psychological Society<small>Yuan, Humphrey &amp; van Knippenberg (2022)</small></span><span class="ev">2022</span></li>
@@ -371,7 +371,7 @@ edu_body = f'''<section class="band"><div class="wrap">
     <div class="rv"><h2>Supervision</h2>
       <h3>PhD students</h3>
       <ul class="list" style="margin-top:10px">
-        <li><span>Yi Qu, co-promoter and daily supervisor<small>Working from home, managerial visibility and gender equality in careers · since 2024</small></span><span class="ev">Current</span></li>
+        <li><span>Yi Qu, promoter and daily supervisor<small>Working from home, managerial visibility and gender equality in careers · since 2024</small></span><span class="ev">Current</span></li>
         <li><span>Dr. Cheng Chen, with Prof. dr. Bernard Nijstad<small>Defended 2025 · now Lecturer, Newcastle Business School, University of Newcastle, Australia</small></span><span class="ev">2025</span></li>
         <li><span>Dr. Suqing Wu, with Prof. dr. Bernard Nijstad<small>Defended 2021 · now Assistant Professor, Zhejiang University, China</small></span><span class="ev">2021</span></li>
       </ul>
