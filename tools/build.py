@@ -74,6 +74,7 @@ home_hero = f'''<header class="hero home"><img class="bg" src="img/personal/p2.j
     <p class="typed" aria-live="off"><span class="sr-hide" aria-hidden="true">&gt; </span><span id="typed">team creativity</span><span class="cur" aria-hidden="true"></span></p>
     <div class="btns">
       <a class="btn" href="research.html">Publications</a>
+      <a class="btn ghost" href="files/Yingjie-Yuan-CV.pdf">CV (PDF)</a>
       <a class="btn ghost" href="https://scholar.google.com/citations?user=kdv9SDcAAAAJ&amp;hl=en">Google Scholar</a>
       <a class="btn ghost" href="https://orcid.org/0000-0002-9438-2526">ORCID</a>
       <a class="btn ghost" href="https://www.rug.nl/staff/yingjie.yuan">University page</a>
@@ -81,14 +82,14 @@ home_hero = f'''<header class="hero home"><img class="bg" src="img/personal/p2.j
   </div>
 </div>
 <div class="mhero" aria-hidden="false">
-  <p class="m-intro">Assistant professor of HRM &amp; organizational behaviour at the University of Groningen. I study how teams create, connect and share knowledge.</p>
-  <p class="m-meta">[PhD Erasmus University Rotterdam]<br>[Team creativity / Social networks]<br>[Field + experimental studies]</p>
+  <p class="m-intro">Assistant professor of HRM &amp; organizational behaviour at the University of Groningen. I study how teams coordinate for creativity and change.</p>
+  <p class="m-meta">[PhD Erasmus University Rotterdam]<br>[Coordination for creativity and change]<br>[Field + experimental studies]</p>
   <p class="m-name" aria-hidden="true"><span>Yingjie</span><span>Yuan</span></p>
   <a class="m-card" href="bio.html"><span class="m-row"><span>Profile</span><span>[2026]</span></span><img src="img/profile.jpg" alt="Portrait of Yingjie Yuan"><span class="m-row"><span>[Read bio]</span><span>↗</span></span></a>
   <a class="m-scroll" href="#main">Scroll ↓</a>
 </div>
 <div class="wrap"><p class="credit">{CREDIT}</p></div></header>'''
-panels = [('k-y', 'research.html', 'Research', 'Team creativity, social networks, team information processing, star performers and idea selection.', 'Publications and co-author network'),
+panels = [('k-y', 'research.html', 'Research', 'Coordination for creativity and change: key people in teams, idea selection and voice, rituals, and new forms of work.', 'Publications and co-author network'),
           ('k-c', 'practice.html', 'Practice', 'Research findings turned into videos and short pieces for practitioners across fields.', 'Videos and blog posts'),
           ('k-m', 'education.html', 'Education', 'Bachelor, master and research master courses in HRM, teams and innovation.', 'Courses by level'),
           ('k-v', 'personal.html', 'Personal', 'Places, light and a few things seen along the way.', 'Photographs')]
@@ -98,7 +99,7 @@ home_body = f'''<section class="band"><div class="wrap">
   <div class="stats">
     <div class="stat hud rv"><b data-count="249">249</b><span>Citations on Google Scholar</span></div>
     <div class="stat hud rv"><b data-count="7">7</b><span>h-index</span></div>
-    <div class="stat hud rv"><b data-count="7">7</b><span>Journal articles</span></div>
+    <div class="stat hud rv"><b data-count="9">9</b><span>Peer-reviewed articles</span></div>
     <div class="stat hud rv"><b data-count="6">6</b><span>Blog posts for practice</span></div>
   </div>
   <p class="mute" style="font-size:12.5px;margin:8px 0 0">Citation figures as of December 2026.</p>
@@ -106,9 +107,9 @@ home_body = f'''<section class="band"><div class="wrap">
 <section class="band" style="padding-top:0"><div class="wrap about">
   <div class="rv">
     <h2>Hello</h2>
-    <p>Thank you for visiting my page. I am an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behaviour at the University of Groningen, and I study how teams create, connect and share knowledge.</p>
-    <p>I conduct both field and experimental studies, using social network analysis, multilevel modeling, and meta-analysis.</p>
-    <div class="btns"><a class="btn ghost" href="bio.html">Read my full bio</a></div>
+    <p>Thank you for visiting my page. I am an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behaviour at the University of Groningen, and my research theme is coordination for creativity and change: how teams coordinate their members’ contributions so that these turn into creativity and change in organizations.</p>
+    <p>I conduct field studies and laboratory, field and survey experiments, using social network analysis, multilevel modeling, meta-analysis and scale development.</p>
+    <div class="btns"><a class="btn ghost" href="bio.html">Read my full bio</a><a class="btn ghost" href="files/Yingjie-Yuan-CV.pdf">Download my CV (PDF)</a></div>
   </div>
   <aside class="side rv contact" style="border-top:0">
     <h3 style="margin-top:0">Contact</h3>
@@ -118,7 +119,7 @@ home_body = f'''<section class="band"><div class="wrap">
 </div></section>'''
 home_js = '''<script>
 {
-const words=['team creativity','social network dynamics','team information processes','knowledge transfer','star performers','idea selection'].map(w=>tr(w));
+const words=['team creativity','idea selection','star performers','rituals at work and home','hybrid work','human leadership of AI teams'].map(w=>tr(w));
 const el=document.getElementById('typed');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let w=0,i=words[0].length,del=true;
@@ -135,13 +136,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 bio_body = f'''<section class="band"><div class="wrap about">
   <div class="rv">
     <div class="sh"><h2>Biography</h2><span class="meta">Groningen, NL</span></div>
-    <p>I work as an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behaviour, Faculty of Economics and Business, at the University of Groningen, the Netherlands, where I have been since 2016. I obtained my Ph.D. in Organizational Behavior from Erasmus University Rotterdam, the Netherlands, and spent a spring as a visiting scholar at Penn State University.</p>
-    <p>My primary research interests include team creativity and innovation, social network dynamics, team information processes, and knowledge transfer and diffusion. More recently I study star performers and idea selection: whose ideas a team picks up, and why.</p>
-    <p>I conduct both field and experimental studies. My statistical skills include social network analysis, multilevel modeling, and meta-analysis.</p>
-    <ul class="chips" aria-label="Research interests"><li class="chip">Team creativity &amp; innovation</li><li class="chip">Social network dynamics</li><li class="chip">Team information processes</li><li class="chip">Knowledge transfer &amp; diffusion</li><li class="chip">Star performers</li><li class="chip">Idea selection</li></ul>
+    <p>I am an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behaviour, Faculty of Economics and Business, at the University of Groningen, the Netherlands. I joined in September 2016 as Assistant Professor 2 (UD2) and have been Assistant Professor 1 (UD1) since October 2019. I am also a fellow of the FEBRI research institute. I obtained my Ph.D. in Organizational Behavior from Erasmus University Rotterdam, the Netherlands, and spent a spring as a visiting scholar at Penn State University.</p>
+    <p>My research theme is coordination for creativity and change in organizations. I ask how teams coordinate their members’ contributions so that these turn into creativity and change-oriented behavior, at the individual and the team level and across the boundary between work and home. The work has four connected strands: key people in team structures, such as creative stars, central leaders and idea owners; how ideas and voice become visible and are selected; rituals as coordination devices in families and workgroups; and coordination in new forms of work, from visibility in hybrid work to human leadership of teams of AI agents.</p>
+    <p>I use field studies, laboratory and field experiments, factorial survey experiments, social network analysis, meta-analysis, multilevel analysis and scale development.</p>
+    <ul class="chips" aria-label="Research interests"><li class="chip">Team creativity</li><li class="chip">Star performers &amp; central leaders</li><li class="chip">Idea selection</li><li class="chip">Voice</li><li class="chip">Rituals at work and home</li><li class="chip">Hybrid work</li><li class="chip">Human leadership of AI teams</li></ul>
   </div>
   <aside class="side rv"><h3 style="margin-top:0">Contact</h3><a class="mail" href="mailto:{EMAIL}" style="font-size:20px">{EMAIL}</a>
-  <h3>Profiles</h3><p style="margin:0;font-size:14.5px"><a href="https://www.rug.nl/staff/yingjie.yuan">University of Groningen</a><br><a href="https://research.rug.nl/en/persons/yingjie-yuan/">Research portal</a><br><a href="https://scholar.google.com/citations?user=kdv9SDcAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://orcid.org/0000-0002-9438-2526">ORCID</a><br><a href="https://nl.linkedin.com/pub/yingjie-yuan/28/296/92">LinkedIn</a></p></aside>
+  <h3>Profiles</h3><p style="margin:0;font-size:14.5px"><a href="https://www.rug.nl/staff/yingjie.yuan">University of Groningen</a><br><a href="https://research.rug.nl/en/persons/yingjie-yuan/">Research portal</a><br><a href="https://scholar.google.com/citations?user=kdv9SDcAAAAJ&amp;hl=en">Google Scholar</a><br><a href="https://orcid.org/0000-0002-9438-2526">ORCID</a><br><a href="https://nl.linkedin.com/pub/yingjie-yuan/28/296/92">LinkedIn</a></p>
+  <h3>CV</h3><div class="btns" style="margin-top:6px"><a class="btn ghost" href="files/Yingjie-Yuan-CV.pdf">Download CV (PDF)</a></div><p class="mute" style="font-size:13px;margin:8px 0 0">December 2026</p></aside>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap two">
   <div class="rv">
@@ -152,10 +154,16 @@ bio_body = f'''<section class="band"><div class="wrap about">
   <div class="rv">
     <h2>Service</h2>
     <ul class="list" style="margin-top:16px">
-      <li><span>Vice-chair, Research Lab committee, Faculty of Economics and Business, University of Groningen</span></li>
-      <li><span>Coordinator, CONINC interdisciplinary research center, University of Groningen</span></li>
-      <li><span>Member, Faculty Council, Faculty of Economics and Business</span></li>
-      <li><span>Ad hoc reviewer<small>Journal of Organizational Change Management · Journal of Strategy and Management · Chinese Management Studies</small></span></li>
+      <li><span>Principal investigator, NWO Open Competition XS project<small>2026 to 2027</small></span></li>
+      <li><span>Member, Faculty Assessment Committee, Faculty of Economics and Business<small>2024 to present</small></span></li>
+      <li><span>Coordinator, UD/UHD meetings, Department of HRM &amp; OB<small>2025 to present</small></span></li>
+      <li><span>Coordinator, Master internship program, MSc HRM<small>2016 to 2022, 2023 to present</small></span></li>
+      <li><span>Member, award committee, Organizational Behavior Division, Academy of Management<small>2025</small></span></li>
+      <li><span>Secretary, master graduation ceremonies, Faculty of Economics and Business<small>2017 to present</small></span></li>
+      <li><span>Member, Faculty Council, Faculty of Economics and Business<small>2019 to 2021</small></span></li>
+      <li><span>Coordinator, CONINC interdisciplinary research center, University of Groningen<small>2016 to 2020</small></span></li>
+      <li><span>Vice-chair, Research Lab committee, Faculty of Economics and Business, University of Groningen<small>2017 to 2019</small></span></li>
+      <li><span>Ad hoc reviewer<small>Journal of Management · Journal of Organizational Behavior · Organizational Behavior and Human Decision Processes · Journal of Occupational and Organizational Psychology · Human Relations · Applied Psychology: An International Review · Group &amp; Organization Management · Group Processes &amp; Intergroup Relations · Journal of Managerial Psychology · Journal of Cross-Cultural Psychology · Thinking Skills and Creativity · PLOS ONE · and others</small></span></li>
       <li><span>Conference reviewer<small>Academy of Management (2010 to present) · INGRoup (2014 to present) · IACMR (2010 to present)</small></span></li>
       <li><span>PhD Student Representative, IACMR<small>2013 to 2015</small></span></li>
     </ul>
@@ -166,12 +174,37 @@ bio_body = f'''<section class="band"><div class="wrap about">
       <li><span>INGRoup, Interdisciplinary Network for Group Research<small>Since 2015</small></span></li>
     </ul>
   </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="rv">
+    <h2>Grants</h2>
+    <ul class="list" style="margin-top:16px">
+      <li><span>NWO Open Competition SSH XS, sole applicant and principal investigator<small>Human leadership of multi-agent AI teams for creative problem-solving · 2026 to 2027</small></span><span class="ev">2026</span></li>
+      <li><span>FEB starting grant, University of Groningen<small>Funds a four-year PhD position</small></span><span class="ev">2023</span></li>
+      <li><span>Team member, National Natural Science Foundation of China project<small>2017 to 2018</small></span><span class="ev">2017</span></li>
+      <li><span>Travel grant, Erasmus Trust Fund<small>Research visit to Penn State University</small></span><span class="ev">2014</span></li>
+    </ul>
+  </div>
+  <div class="rv">
+    <h2>Awards</h2>
+    <ul class="list" style="margin-top:16px">
+      <li><span>Best Paper Proceedings, Academy of Management Annual Meeting, and finalist for the Best Paper Award, Managerial and Organizational Cognition Division<small>Yuan &amp; Nijstad, Whose ideas get selected?</small></span><span class="ev">2025</span></li>
+      <li><span>Best Dissertation-Based Paper Award, Organizational Behavior Division, Academy of Management, awarded to my PhD student Cheng Chen<small>Chen, Yuan, Berger &amp; Nijstad, The benefits of redundancy</small></span><span class="ev">2024</span></li>
+      <li><span>Top Cited Article, Wiley, Journal of Occupational and Organizational Psychology<small>Yuan, Humphrey &amp; van Knippenberg (2022)</small></span><span class="ev">2024</span></li>
+      <li><span>Editor Commendation, Journal of Business and Psychology<small>Yuan &amp; van Knippenberg (2022), one of 13 papers selected from about 1,000 submissions</small></span><span class="ev">2022</span></li>
+      <li><span>Among the most-read articles of the British Psychological Society<small>Yuan, Humphrey &amp; van Knippenberg (2022)</small></span><span class="ev">2022</span></li>
+      <li><span>Top Talent Program, Erasmus University Rotterdam</span><span class="ev">2015</span></li>
+    </ul>
+  </div>
 </div></section>'''
 bio_js = '''<script>
 {
-const T=[['work','2016 to present','Assistant Professor of HRM & OB','University of Groningen, the Netherlands'],
+const T=[['work','2019 to present','Assistant Professor 1 (UD1), HRM & OB','University of Groningen, the Netherlands'],
+ ['work','2021 to present','Fellow, FEBRI research institute','University of Groningen, the Netherlands'],
+ ['work','2016 to 2019','Assistant Professor 2 (UD2), HRM & OB','University of Groningen, the Netherlands'],
  ['edu','2012 to 2017','Ph.D., Organizational Behavior','Erasmus University Rotterdam, the Netherlands'],
  ['edu','April to June 2015','Visiting scholar','Penn State University, United States'],
+ ['edu','2012','Summer School in Social Science Data Analysis','University of Essex, United Kingdom'],
  ['edu','2008 to 2010','M.Sc., Organizational Behavior','Renmin University of China'],
  ['edu','Fall 2006','Exchange program','Singapore Management University'],
  ['edu','2004 to 2008','B.S., Information Science and Information Systems (minor Economics)','Wuhan University, China']];
@@ -195,7 +228,8 @@ res_body = '''<section class="band"><div class="wrap">
       <p class="mute" style="margin:6px 0 0;font-size:14.5px">Click a bar to show that year.</p>
       <div class="hist" id="hist" role="group" aria-label="Filter by year"></div><div class="hlab" id="hlab"></div>
       <h3>Interests</h3>
-      <ul class="chips"><li class="chip">Team creativity</li><li class="chip">Social networks</li><li class="chip">Team information processing</li><li class="chip">Star performers</li><li class="chip">Idea selection</li><li class="chip">Knowledge transfer</li></ul>
+      <p class="mute" style="margin:6px 0 0;font-size:14.5px">Coordination for creativity and change.</p>
+      <ul class="chips"><li class="chip">Team creativity</li><li class="chip">Star performers</li><li class="chip">Idea selection</li><li class="chip">Voice</li><li class="chip">Rituals at work and home</li><li class="chip">Hybrid work</li><li class="chip">Human leadership of AI teams</li><li class="chip">Social networks</li></ul>
       <p class="mute" style="font-size:14px;margin-top:16px"><a href="https://scholar.google.com/citations?user=kdv9SDcAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://research.rug.nl/en/persons/yingjie-yuan/">Research portal</a> · <a href="https://orcid.org/0000-0002-9438-2526">ORCID</a></p>
     </div>
   </div>
@@ -206,6 +240,14 @@ res_body = '''<section class="band"><div class="wrap">
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <ul class="pubs" id="pubs"></ul>
+  <div class="sh" style="margin-top:44px"><h2>Work in progress</h2><span class="meta">December 2026</span></div>
+  <ul class="list" style="margin-top:14px">
+    <li><span>Chen, C., <b>Yuan, Y.</b>, Berger, S., &amp; Nijstad, B. A. The benefits of redundancy: External contact duplication, intra-team external information sharing, and team creativity.<small>Revise and resubmit, Organizational Behavior and Human Decision Processes</small></span></li>
+    <li><span>Wang, L., Jiang, W., Qin, X., Liang, B., &amp; <b>Yuan, Y.</b> Energized or constrained? Workgroup rituals and members’ creativity.<small>Under review, Organization Science</small></span></li>
+    <li><span>Wu, S., <b>Yuan, Y.</b>, Emich, K., &amp; Nijstad, B. A. Coordinating quickened creativity: Leveraging creative engagement differentiation in teams.<small>Revision submitted, Applied Psychology: An International Review</small></span></li>
+    <li><span><b>Yuan, Y.</b>, &amp; Nijstad, B. A. Whose ideas get selected? Intra-team visibility and idea selection.<small>Revise and resubmit, Psychology of Aesthetics, Creativity, and the Arts</small></span></li>
+    <li><span>Human leadership of multi-agent AI teams for creative problem-solving.<small>NWO Open Competition XS project, 2026 to 2027 · experiment in preparation</small></span></li>
+  </ul>
 </div></section>'''
 res_js = r'''<script>
 {
@@ -310,10 +352,11 @@ showV('All');
 </script>'''
 
 # ---------------- EDUCATION ----------------
-levels = [('k-y', 'Bachelor', ['Human resource management', 'Organisational behaviour', 'People management'],
-           [('Human Resource Management for BE', 'EBB065A05'), ('Human Resource Management for B&amp;M', 'EBB617B05')]),
-          ('k-c', 'Master', ['Work design', 'Team processes', 'Research skills'],
-           [('Work Design and Team Processes', 'EBM012A05'), ('Research Paper for Pre-MSc HRM', 'EBS013B05')]),
+levels = [('k-y', 'Bachelor', ['Human resource management', 'Work design', 'Creative problem solving'],
+           [('Human Resource Management for BE', 'EBB065A05'), ('Human Resource Management for B&amp;M', 'EBB617B05'),
+            ('Creative Problem Solving, Honours College', '2023 – 2026'), ('Work Organization and Job Design', 'from 2026')]),
+          ('k-c', 'Master', ['Organisational behaviour', 'Team processes', 'Research skills'],
+           [('Advanced Organizational Behavior', 'MSc HRM'), ('Research Paper for Pre-MSc HRM', 'EBS013B05')]),
           ('k-m', 'Research master', ['Behavioural science', 'Innovation', 'Research design'],
            [('Advanced Behavioral Science in Management', 'EBM769D05'), ('Managing Innovation', 'EBM182A05')])]
 lvl_html = ''.join(f'''<article class="hud {k} rv" style="padding:18px">
@@ -326,7 +369,15 @@ edu_body = f'''<section class="band"><div class="wrap">
   <div class="panels" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">{lvl_html}</div>
   <div class="two" style="margin-top:40px">
     <div class="rv"><h2>Supervision</h2>
-      <ul class="list" style="margin-top:14px"><li><span>PhD projects</span></li><li><span>Master theses</span></li></ul></div>
+      <h3>PhD students</h3>
+      <ul class="list" style="margin-top:10px">
+        <li><span>Yi Qu, co-promoter and daily supervisor<small>Working from home, managerial visibility and gender equality in careers · since 2024</small></span><span class="ev">Current</span></li>
+        <li><span>Dr. Cheng Chen, with Prof. dr. Bernard Nijstad<small>Defended 2025 · now Lecturer, Newcastle Business School, University of Newcastle, Australia</small></span><span class="ev">2025</span></li>
+        <li><span>Dr. Suqing Wu, with Prof. dr. Bernard Nijstad<small>Defended 2021 · now Assistant Professor, Zhejiang University, China</small></span><span class="ev">2021</span></li>
+      </ul>
+      <h3>Master students</h3>
+      <ul class="list" style="margin-top:10px"><li><span>Master theses, MSc HRM<small>2016 to present</small></span></li><li><span>Master internships, MSc HRM<small>Program coordinator</small></span></li></ul>
+      <p class="mute" style="font-size:14px;margin-top:14px">University Teaching Qualification (UTQ), 2018.</p></div>
     <div class="rv"><h2>Earlier teaching</h2><p class="mute" style="margin:6px 0 0;font-size:14.5px">Erasmus University Rotterdam, 2013 to 2015</p>
       <ul class="list" style="margin-top:10px">
         <li><span>Building Healthy Organisations for Optimal Human Performance<small>Master</small></span></li>
