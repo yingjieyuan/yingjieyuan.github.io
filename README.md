@@ -13,6 +13,9 @@ Static site served by GitHub Pages. No build step is needed to publish: whatever
 - **CV:** the public CV is `files/Yingjie-Yuan-CV.pdf` (a trimmed copy of the full CV). Replace that file to update it; the links on Home and Bio point to it.
 - **Photos:** `img/personal/p1.jpg` to `p6.jpg`; profile photo `img/profile.jpg`.
 
+## Spelling
+All English text on the site and in the CV uses US English (behavior, organization, center, analyze). Keep to it in every new file and edit.
+
 ## Languages
 English is the main version, at the root of the site. Dutch and Chinese copies are in `nl/` and `zh/`, with a language switch (EN · NL · 中文) in the top menu.
 - All translations are in `tools/i18n.py`: page text in `PAGE`, and text shown by scripts (filters, timeline, buttons) in `JS`.
@@ -21,4 +24,4 @@ English is the main version, at the root of the site. Dutch and Chinese copies a
 
 ## Credits
 - Painting on the Personal page: Alida Pott (De Ploeg), *Boomgaard Blauwborgje* (1920), Groninger Museum. Public domain, via Wikimedia Commons.
-- 3D sculpture uses three.js (MIT licence, `js/vendor/three.LICENSE.txt`).
+- 3D sculpture uses three.js (MIT license, `js/vendor/three.LICENSE.txt`).

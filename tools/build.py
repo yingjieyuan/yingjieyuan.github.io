@@ -6,7 +6,7 @@ EMAIL = 'yingjie.yuan@rug.nl'
 NAV = [('bio', 'bio.html', 'Bio'), ('research', 'research.html', 'Research'), ('practice', 'practice.html', 'Practice'),
        ('education', 'education.html', 'Education'), ('personal', 'personal.html', 'Personal')]
 CREDIT = 'Photo: Yingjie Yuan'
-SEARCH = ('A personal academic homepage for an organizational behaviour researcher in a slim dark cyberpunk style, with an black-and-white '
+SEARCH = ('A personal academic homepage for an organizational behavior researcher in a slim dark cyberpunk style, with an black-and-white '
           'photograph of hillside steps behind faint scanlines. Visitors move between bio, research, practice, education and personal '
           'pages, filter publications, explore a co-author network and open a photo lightbox. It resembles a sci-fi HUD crossed with a faculty profile.')
 
@@ -70,7 +70,7 @@ home_hero = f'''<header class="hero home"><img class="bg" src="img/personal/p2.j
   <img class="pf" src="img/profile.jpg" alt="Portrait of Yingjie Yuan">
   <div>
     <h1 data-decipher>Yingjie Yuan</h1>
-    <p class="role">Assistant Professor, <b>Human Resource Management &amp; Organizational Behaviour</b>, Faculty of Economics and Business, University of Groningen.</p>
+    <p class="role">Assistant Professor, <b>Human Resource Management &amp; Organizational Behavior</b>, Faculty of Economics and Business, University of Groningen.</p>
     <p class="typed" aria-live="off"><span class="sr-hide" aria-hidden="true">&gt; </span><span id="typed">team creativity</span><span class="cur" aria-hidden="true"></span></p>
     <div class="btns">
       <a class="btn" href="research.html">Publications</a>
@@ -82,7 +82,7 @@ home_hero = f'''<header class="hero home"><img class="bg" src="img/personal/p2.j
   </div>
 </div>
 <div class="mhero" aria-hidden="false">
-  <p class="m-intro">Assistant professor of HRM &amp; organizational behaviour at the University of Groningen. I study how teams coordinate for creativity and change.</p>
+  <p class="m-intro">Assistant professor of HRM &amp; organizational behavior at the University of Groningen. I study how teams coordinate for creativity and change.</p>
   <p class="m-meta">[PhD Erasmus University Rotterdam]<br>[Coordination for creativity and change]<br>[Field + experimental studies]</p>
   <p class="m-name" aria-hidden="true"><span>Yingjie</span><span>Yuan</span></p>
   <a class="m-card" href="bio.html"><span class="m-row"><span>Profile</span><span>[2026]</span></span><img src="img/profile.jpg" alt="Portrait of Yingjie Yuan"><span class="m-row"><span>[Read bio]</span><span>↗</span></span></a>
@@ -107,8 +107,8 @@ home_body = f'''<section class="band"><div class="wrap">
 <section class="band" style="padding-top:0"><div class="wrap about">
   <div class="rv">
     <h2>Hello</h2>
-    <p>Thank you for visiting my page. I am an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behaviour at the University of Groningen, and my research theme is coordination for creativity and change: how teams coordinate their members’ contributions so that these turn into creativity and change in organizations.</p>
-    <p>I conduct field studies and laboratory, field and survey experiments, using social network analysis, multilevel modeling, meta-analysis and scale development.</p>
+    <p>Thank you for visiting my page. I am an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behavior at the University of Groningen, and my research theme is coordination for creativity and change: how teams coordinate their members’ contributions so that these turn into creativity and change in organizations.</p>
+    <p>I conduct field studies and laboratory and field experiments, using social network analysis, multilevel modeling, meta-analysis and scale development.</p>
     <div class="btns"><a class="btn ghost" href="bio.html">Read my full bio</a><a class="btn ghost" href="files/Yingjie-Yuan-CV.pdf">Download my CV (PDF)</a></div>
   </div>
   <aside class="side rv contact" style="border-top:0">
@@ -136,9 +136,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 bio_body = f'''<section class="band"><div class="wrap about">
   <div class="rv">
     <div class="sh"><h2>Biography</h2><span class="meta">Groningen, NL</span></div>
-    <p>I am an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behaviour, Faculty of Economics and Business, at the University of Groningen, the Netherlands. I joined in September 2016 as Assistant Professor 2 (UD2) and have been Assistant Professor 1 (UD1) since October 2019. I am also a fellow of the FEBRI research institute. I obtained my Ph.D. in Organizational Behavior from Erasmus University Rotterdam, the Netherlands, and spent a spring as a visiting scholar at Penn State University.</p>
-    <p>My research theme is coordination for creativity and change in organizations. I ask how teams coordinate their members’ contributions so that these turn into creativity and change-oriented behavior, at the individual and the team level and across the boundary between work and home. The work has four connected strands: key people in team structures, such as creative stars, central leaders and idea owners; how ideas and voice become visible and are selected; rituals as coordination devices in families and workgroups; and coordination in new forms of work, from visibility in hybrid work to human leadership of teams of AI agents.</p>
-    <p>I use field studies, laboratory and field experiments, factorial survey experiments, social network analysis, meta-analysis, multilevel analysis and scale development.</p>
+    <p>I am an Assistant Professor in the Department of Human Resource Management &amp; Organizational Behavior, Faculty of Economics and Business, at the University of Groningen, the Netherlands. I joined in 2016 and have been Assistant Professor 1 (UD1) since October 2019. I am also a FEBRI Fellow in the Organizational Behavior program. I obtained my Ph.D. in Organizational Behavior from Erasmus University Rotterdam, the Netherlands, and spent a spring as a visiting scholar at Penn State University.</p>
+    <p>My research theme is coordination for creativity and change in organizations. I examine how teams coordinate their members’ contributions for creativity and change-oriented behavior and outcomes, at the individual and the team level and across the boundary between work and home. The work has four connected strands: coordination via key players in team structures, such as creative stars, central leaders and idea owners; the social processes through which ideas and voice become visible and get selected; coordination mechanisms and the conditions under which they work, such as external contact duplication under time constraints, and rituals that carry from family to work; and coordination in new forms of work, from visibility in hybrid work to human leadership of teams of AI agents.</p>
+    <p>I use field studies, laboratory and field experiments, social network analysis, meta-analysis, multilevel analysis and scale development.</p>
     <ul class="chips" aria-label="Research interests"><li class="chip">Team creativity</li><li class="chip">Star performers &amp; central leaders</li><li class="chip">Idea selection</li><li class="chip">Voice</li><li class="chip">Rituals at work and home</li><li class="chip">Hybrid work</li><li class="chip">Human leadership of AI teams</li></ul>
   </div>
   <aside class="side rv"><h3 style="margin-top:0">Contact</h3><a class="mail" href="mailto:{EMAIL}" style="font-size:20px">{EMAIL}</a>
@@ -163,6 +163,7 @@ bio_body = f'''<section class="band"><div class="wrap about">
       <li><span>Member, Faculty Council, Faculty of Economics and Business<small>2019 to 2021</small></span></li>
       <li><span>Coordinator, CONINC interdisciplinary research center, University of Groningen<small>2016 to 2020</small></span></li>
       <li><span>Vice-chair, Research Lab committee, Faculty of Economics and Business, University of Groningen<small>2017 to 2019</small></span></li>
+      <li><span>Member, PhD defense committees<small>University of Groningen (2020, 2023) · Fudan University (2021)</small></span></li>
       <li><span>Ad hoc reviewer<small>Journal of Management · Journal of Organizational Behavior · Organizational Behavior and Human Decision Processes · Journal of Occupational and Organizational Psychology · Human Relations · Applied Psychology: An International Review · Group &amp; Organization Management · Group Processes &amp; Intergroup Relations · Journal of Managerial Psychology · Journal of Cross-Cultural Psychology · Thinking Skills and Creativity · PLOS ONE · and others</small></span></li>
       <li><span>Conference reviewer<small>Academy of Management (2010 to present) · INGRoup (2014 to present) · IACMR (2010 to present)</small></span></li>
       <li><span>PhD Student Representative, IACMR<small>2013 to 2015</small></span></li>
@@ -200,13 +201,13 @@ bio_body = f'''<section class="band"><div class="wrap about">
 bio_js = '''<script>
 {
 const T=[['work','2019 to present','Assistant Professor 1 (UD1), HRM & OB','University of Groningen, the Netherlands'],
- ['work','2021 to present','Fellow, FEBRI research institute','University of Groningen, the Netherlands'],
- ['work','2016 to 2019','Assistant Professor 2 (UD2), HRM & OB','University of Groningen, the Netherlands'],
+ ['work','2021 to present','FEBRI Fellow (OB)','University of Groningen, the Netherlands'],
+ ['work','2016 to 2019','Assistant Professor of HRM & OB','University of Groningen, the Netherlands'],
  ['edu','2012 to 2017','Ph.D., Organizational Behavior','Erasmus University Rotterdam, the Netherlands'],
  ['edu','April to June 2015','Visiting scholar','Penn State University, United States'],
  ['edu','2012','Summer School in Social Science Data Analysis','University of Essex, United Kingdom'],
  ['edu','2008 to 2010','M.Sc., Organizational Behavior','Renmin University of China'],
- ['edu','Fall 2006','Exchange program','Singapore Management University'],
+ ['edu','Fall 2006','Exchange program','Singapore Management University, Singapore'],
  ['edu','2004 to 2008','B.S., Information Science and Information Systems (minor Economics)','Wuhan University, China']];
 const tl=document.getElementById('tl');
 const draw=f=>{tl.innerHTML=T.filter(t=>f==='all'||t[0]===f).map(t=>`<li><div class="when">${esc(tr(t[1]))}</div><div class="what">${esc(tr(t[2]))}</div><div class="mute">${esc(tr(t[3]))}</div></li>`).join('')};
@@ -355,9 +356,9 @@ showV('All');
 levels = [('k-y', 'Bachelor', ['Human resource management', 'Work design', 'Creative problem solving'],
            [('Human Resource Management for BE', 'EBB065A05'), ('Human Resource Management for B&amp;M', 'EBB617B05'),
             ('Creative Problem Solving, Honours College', '2023 – 2026'), ('Work Organization and Job Design', 'from 2026')]),
-          ('k-c', 'Master', ['Organisational behaviour', 'Team processes', 'Research skills'],
+          ('k-c', 'Master', ['Organizational behavior', 'Team processes', 'Research skills'],
            [('Advanced Organizational Behavior', 'MSc HRM'), ('Research Paper for Pre-MSc HRM', 'EBS013B05')]),
-          ('k-m', 'Research master', ['Behavioural science', 'Innovation', 'Research design'],
+          ('k-m', 'Research master', ['Behavioral science', 'Innovation', 'Research design'],
            [('Advanced Behavioral Science in Management', 'EBM769D05'), ('Managing Innovation', 'EBM182A05')])]
 lvl_html = ''.join(f'''<article class="hud {k} rv" style="padding:18px">
   <h2 style="font-size:22px;color:var(--k2)">{name}</h2>
@@ -380,9 +381,9 @@ edu_body = f'''<section class="band"><div class="wrap">
       <p class="mute" style="font-size:14px;margin-top:14px">University Teaching Qualification (UTQ), 2018.</p></div>
     <div class="rv"><h2>Earlier teaching</h2><p class="mute" style="margin:6px 0 0;font-size:14.5px">Erasmus University Rotterdam, 2013 to 2015</p>
       <ul class="list" style="margin-top:10px">
-        <li><span>Building Healthy Organisations for Optimal Human Performance<small>Master</small></span></li>
+        <li><span>Building Healthy Organizations for Optimal Human Performance<small>Master</small></span></li>
         <li><span>Applied Statistics with SPSS<small>Master</small></span></li>
-        <li><span>Organisational Behaviour, workshops<small>Bachelor</small></span></li>
+        <li><span>Organizational Behavior, workshops<small>Bachelor</small></span></li>
         <li><span>Human Resource Management, team negotiation workshop<small>Bachelor</small></span></li>
       </ul></div>
   </div>
@@ -411,7 +412,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 }
 </script>'''
 
-DESC = 'Yingjie Yuan, Assistant Professor of HRM & Organizational Behaviour at the University of Groningen.'
+DESC = 'Yingjie Yuan, Assistant Professor of HRM & Organizational Behavior at the University of Groningen.'
 pages = {
  'index.html': page('home', 'Yingjie Yuan', DESC, home_hero, home_body, home_js+'\n<script src="js/vendor/three.min.js"></script>\n<script src="js/sculpture.js"></script>'),
  'bio.html': page('bio', 'Bio · Yingjie Yuan', DESC, subhero('Bio', 'Who I am, where I trained, and how I serve the field.'), bio_body, bio_js),
