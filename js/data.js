@@ -14,6 +14,7 @@ window.confs=[
  [2025,'Yuan, Y., & Nijstad, B. A.','Whose ideas get selected? Intra-team visibility, idea selection, and team creativity.','Academy of Management Proceedings','2025(1), 17283.','10.5465/AMPROC.2025.239bp'],
  [2024,'Chen, C., Yuan, Y., Berger, S., & Nijstad, B. A.','The benefits of redundancy: External contact duplication, information sharing, and team creativity.','Academy of Management Proceedings','2024(1), 15152.','10.5465/AMPROC.2024.2bp'],
  [2020,'Wu, S., Nijstad, B. A., Yuan, Y., & Verwaeren, B.','Role differentiation in creative processes: A configural approach to team creativity.','Academy of Management Proceedings','2020(1), 11480.',''],
+ [2020,'Yuan, Y.','Selecting lead creators’ ideas for team creativity? Team learning goal and advice network centrality.','Academy of Management Proceedings','2020(1), 19986.',''],
  [2019,'Yuan, Y.','Selecting top performers’ ideas for team creativity? Team learning goal and top performer’s advice centrality.','4th European Conference on Social Networks (EUSN)','',''],
  [2018,'Yuan, Y., Wu, S., & Yan, S.','Why do people select others’ ideas in the team creative process? A heuristic model of individual cognitive complexity.','Academy of Management Proceedings','2018(1), 13877.',''],
  [2017,'Wu, S., Nijstad, B. A., & Yuan, Y.','When and how newcomers benefit team creativity: A motivated information processing approach.','Academy of Management Proceedings','2017(1), 15907.',''],
