@@ -1,4 +1,4 @@
-/* Shared behaviour: nav state, decipher titles, cursor spotlight, hero parallax, reveal, tilt, toast. */
+/* Shared behavior: nav state, decipher titles, cursor spotlight, hero parallax, reveal, tilt, toast. */
 {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const page = document.body.dataset.page;
