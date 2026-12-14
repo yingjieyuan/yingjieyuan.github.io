@@ -144,13 +144,6 @@ PAGE = [
   '<li><span>Journal of Business and Psychology 主编嘉许（Editor Commendation）<small>Yuan &amp; van Knippenberg (2022)，从约 1,000 篇投稿中选出的 13 篇论文之一</small>'),
  ('<li><span>Among the most-read articles of the British Psychological Society<small>', '<li><span>Een van de meest gelezen artikelen van de British Psychological Society<small>', '<li><span>英国心理学会年度阅读量最高的期刊论文之一<small>'),
  ('<li><span>Top Talent Program, Erasmus University Rotterdam</span>', '<li><span>Top Talent-programma, Erasmus Universiteit Rotterdam</span>', '<li><span>鹿特丹伊拉斯谟大学顶尖人才计划（Top Talent Program）</span>'),
- # research: work in progress
- ('<h2>Work in progress</h2><span class="meta">December 2026</span>', '<h2>Lopend werk</h2><span class="meta">December 2026</span>', '<h2>在研成果</h2><span class="meta">2026 年 12 月</span>'),
- ('<small>Revise and resubmit, Organizational Behavior and Human Decision Processes</small>', '<small>Revise and resubmit, Organizational Behavior and Human Decision Processes</small>', '<small>修改后重投（R&amp;R），Organizational Behavior and Human Decision Processes</small>'),
- ('<small>Under review, Organization Science</small>', '<small>In review, Organization Science</small>', '<small>审稿中，Organization Science</small>'),
- ('<small>Revision submitted, Applied Psychology: An International Review</small>', '<small>Revisie ingediend, Applied Psychology: An International Review</small>', '<small>修改稿已提交，Applied Psychology: An International Review</small>'),
- ('<small>Revise and resubmit, Psychology of Aesthetics, Creativity, and the Arts</small>', '<small>Revise and resubmit, Psychology of Aesthetics, Creativity, and the Arts</small>', '<small>修改后重投（R&amp;R），Psychology of Aesthetics, Creativity, and the Arts</small>'),
- ('<small>NWO Open Competition XS project, 2026 to 2027 · experiment in preparation</small>', '<small>NWO Open Competitie XS-project, 2026 tot 2027 · experiment in voorbereiding</small>', '<small>NWO Open Competition XS 项目，2026 至 2027 年 · 实验筹备中</small>'),
  # education
  ('<span class="ev">from 2026</span>', '<span class="ev">vanaf 2026</span>', '<span class="ev">2026 年起</span>'),
  ('<h3>PhD students</h3>', '<h3>Promovendi</h3>', '<h3>博士生</h3>'),
