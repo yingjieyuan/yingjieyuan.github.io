@@ -241,14 +241,6 @@ res_body = '''<section class="band"><div class="wrap">
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <ul class="pubs" id="pubs"></ul>
-  <div class="sh" style="margin-top:44px"><h2>Work in progress</h2><span class="meta">December 2026</span></div>
-  <ul class="list" style="margin-top:14px">
-    <li><span>Chen, C., <b>Yuan, Y.</b>, Berger, S., &amp; Nijstad, B. A. The benefits of redundancy: External contact duplication, intra-team external information sharing, and team creativity.<small>Revise and resubmit, Organizational Behavior and Human Decision Processes</small></span></li>
-    <li><span>Wang, L., Jiang, W., Qin, X., Liang, B., &amp; <b>Yuan, Y.</b> Energized or constrained? Workgroup rituals and members’ creativity.<small>Under review, Organization Science</small></span></li>
-    <li><span>Wu, S., <b>Yuan, Y.</b>, Emich, K., &amp; Nijstad, B. A. Coordinating quickened creativity: Leveraging creative engagement differentiation in teams.<small>Revision submitted, Applied Psychology: An International Review</small></span></li>
-    <li><span><b>Yuan, Y.</b>, &amp; Nijstad, B. A. Whose ideas get selected? Intra-team visibility and idea selection.<small>Revise and resubmit, Psychology of Aesthetics, Creativity, and the Arts</small></span></li>
-    <li><span>Human leadership of multi-agent AI teams for creative problem-solving.<small>NWO Open Competition XS project, 2026 to 2027 · experiment in preparation</small></span></li>
-  </ul>
 </div></section>'''
 res_js = r'''<script>
 {
