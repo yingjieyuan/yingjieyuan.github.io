@@ -416,10 +416,41 @@ pages = {
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import i18n
+# ---- search engines: canonical + hreflang links, structured data, sitemap, robots ----
+import json
+SITE = 'https://yingjieyuan.github.io/'
+HREFLANG = {'en': 'en', 'nl': 'nl', 'zh': 'zh-CN'}
+def url(lang, name):
+    return SITE + ('' if lang == 'en' else lang + '/') + ('' if name == 'index.html' else name)
+PERSON = {
+ '@context': 'https://schema.org', '@type': 'Person', 'name': 'Yingjie Yuan', 'url': SITE,
+ 'image': SITE + 'img/profile.jpg', 'email': 'mailto:' + EMAIL,
+ 'jobTitle': 'Assistant Professor of HRM & Organizational Behavior',
+ 'worksFor': {'@type': 'CollegeOrUniversity', 'name': 'University of Groningen', 'url': 'https://www.rug.nl/',
+              'department': {'@type': 'Organization', 'name': 'Faculty of Economics and Business'}},
+ 'knowsAbout': ['Team creativity', 'Social networks', 'Organizational behavior', 'Human resource management'],
+ 'sameAs': ['https://www.rug.nl/staff/yingjie.yuan', 'https://research.rug.nl/en/persons/yingjie-yuan/',
+            'https://scholar.google.com/citations?user=kdv9SDcAAAAJ', 'https://orcid.org/0000-0002-9438-2526',
+            'https://nl.linkedin.com/pub/yingjie-yuan/28/296/92'],
+}
+def seo(html, lang, name):
+    head = f'<link rel="canonical" href="{url(lang, name)}">\n'
+    head += ''.join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(l, name)}">\n' for l in HREFLANG)
+    head += f'<link rel="alternate" hreflang="x-default" href="{url("en", name)}">\n'
+    if name == 'index.html':
+        head += '<script type="application/ld+json">' + json.dumps(PERSON, ensure_ascii=False) + '</script>\n'
+    assert html.count('</head>') == 1
+    return html.replace('</head>', head + '</head>')
 for name, html in pages.items():
-    (ROOT / name).write_text(i18n.localize(html, 'en', name))
+    (ROOT / name).write_text(seo(i18n.localize(html, 'en', name), 'en', name))
     for lang in i18n.LANGS:
         (ROOT / lang).mkdir(exist_ok=True)
-        (ROOT / lang / name).write_text(i18n.localize(html, lang, name))
+        (ROOT / lang / name).write_text(seo(i18n.localize(html, lang, name), lang, name))
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+for name in pages:
+    for lang in HREFLANG:
+        sm += f'<url><loc>{url(lang, name)}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(l, name)}"/>' for l in HREFLANG) + '</url>\n'
+(ROOT / 'sitemap.xml').write_text(sm + '</urlset>\n')
+(ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
 i18n.check(pages)
 print('built', list(pages), 'in', ['en'] + i18n.LANGS)
