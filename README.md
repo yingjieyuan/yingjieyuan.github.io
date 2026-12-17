@@ -13,6 +13,9 @@ Static site served by GitHub Pages. No build step is needed to publish: whatever
 - **CV:** the public CV is `files/Yingjie-Yuan-CV.pdf` (a trimmed copy of the full CV). Replace that file to update it; the links on Home and Bio point to it.
 - **Photos:** `img/personal/p1.jpg` to `p6.jpg`; profile photo `img/profile.jpg`.
 
+## Search engines
+`tools/build.py` also writes `sitemap.xml`, `robots.txt`, canonical and language links on every page, and structured data (schema.org Person) on the home pages. Edit the `PERSON` block there if the job title or profile links change.
+
 ## Spelling
 All English text on the site and in the CV uses US English (behavior, organization, center, analyze). Keep to it in every new file and edit.
 
